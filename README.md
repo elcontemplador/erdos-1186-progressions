@@ -21,14 +21,14 @@ $$
 {2(m-1)(m-k+1)\log J},\qquad K>2.45.
 $$
 
-This more than doubles the coefficient in
-[David Rosa's Theorem 1](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md)
-(approximately $1.2238$). His choice of host steps and the normalization
-are our starting point. We use whole blocks in each residue class, a
-placement related to [Rosa's separate length-five calculation](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/residue_packing.md).
-Our divisor weights use a random ordering of the small prime factors
-by exponential clocks.
-We use probability from unsuccessful orders too. The coefficient is
+[David Rosa's endpoint argument, Section 1](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/endpoints.md)
+already gives the factor $\zeta(2)$ from placing blocks uniformly for
+general $m,k$. This brings his [earlier coefficient](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md)
+from about $1.2238$ to about **$2.013$**. We use that placement gain.
+Our divisor weights order the small prime factors by exponential
+clocks and recover probability from unsuccessful orders. This raises
+the coefficient from about $2.013$ to **more than $2.45$**, an
+improvement of about **22%**. The coefficient is
 asymptotic, with natural logarithms and the same logarithmic loss as
 before. A useful special case is $m=W_2(k)$ with $A(m;k)\ge1$.
 
@@ -51,7 +51,8 @@ python -I -B controls.py
 ```
 
 * The first checks $K\ge 2.4518163386$ with rational arithmetic and
-  compares the two coefficients with the common factor cancelled.
+  checks a ratio above $1.217$ to the endpoint result, cancelling
+  both common factors.
 * The second obtains $K\ge 2.45224448913$ independently by directed
   decimal arithmetic and lower Riemann sums. It also checks the weights
   on 195,825 small families and the allocation of probability in 21,840
@@ -93,6 +94,18 @@ Both full checks give $0.005777842920327$ rounded down. The proof uses
 integer arithmetic for every matrix comparison. Floating point is used
 to propose integer factors. The [optional search code](four/search/)
 is independent of the verification commands.
+
+## External review of the general inequality
+
+[Erdős Problem a Day, h1m1fz](https://erdosproblemaday.com/submission/h1m1fz) gave a **VERIFIED** verdict
+on 26 December 2026 for the general inequality at
+[6fc0528](https://github.com/elcontemplador/erdos-1186-progressions/tree/6fc0528c57e7c6625c745f75be7d2c4f3eb4f068).
+Two independent AI readings checked the proof and both numerical
+bounds. They identified the earlier general result in Rosa's
+endpoint note. We corrected the attribution and the comparison here
+and clarified three inequalities in Section 3 of the proof.
+The review did not cover the separate four-term result or
+`controls.py`.
 
 ## Authorship and review
 

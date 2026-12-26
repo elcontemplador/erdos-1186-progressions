@@ -12,8 +12,11 @@ The formal target concerns the order of $\delta_k$ as $k\to\infty$.
 It does not assume that $A(n;k)/n^2$ converges.
 
 [David Rosa's interval argument](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md)
-uses periodic weights for a restricted range of host steps. Its Theorem 1
-gives the comparison factor and Theorem 2 shows that the order of the
+uses periodic weights for a restricted range of host steps. His
+[general consequence in the endpoint note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/endpoints.md)
+already multiplies his Theorem 1 coefficient by $\zeta(2)$, giving
+approximately $2.013$. This is our baseline. Theorem 2 in his
+interval argument shows that the order of the
 multiplier of $A(m;k)$ cannot improve within the general host packing
 framework. His [upper bound for growing lengths](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/bound.md)
 concerns a different direction. The comparison in this repository is
@@ -25,7 +28,9 @@ unreviewed or unindexed work.
 1. **Placement.** Dividing the weight of each host by a uniform bound
    on its possible starting indices loses the contribution near the
    ends of residue chains. Consecutive disjoint blocks give the factor
-   $\zeta(2)$ relative to that placement. They also leave short tails.
+   $\zeta(2)$ relative to that placement. Rosa had already obtained
+   this asymptotic gain for general lengths. Our disjoint blocks
+   leave short tails.
 2. **Step weights.** Distinct sets of prime factors with nearly equal
    total logarithmic mass form an antichain when each mass exceeds the
    width. Exponential clocks give disjoint prefix events. This already
@@ -68,6 +73,31 @@ costs and the lower bound rounded down to fifteen decimals. The
 enumeration on words of fourteen signs and the transfer cancellation
 with direct sums through length 700. They also reject 38 selected
 malformations of the data or proposed factors.
+
+## Review and corrections, 26 December 2026
+
+[Erdős Problem a Day, h1m1fz](https://erdosproblemaday.com/submission/h1m1fz) marked the
+[submitted general bound](https://github.com/elcontemplador/erdos-1186-progressions/blob/6fc0528c57e7c6625c745f75be7d2c4f3eb4f068/PACKING.md)
+**VERIFIED**. Two AI reviewers read the argument independently,
+ran both calculations and tested the inequalities with their own
+code. The four-term proof and the control script were outside this
+verdict. The problem is open.
+
+The original submission compared with Theorem 1 of Rosa's first
+note. We missed the separate general consequence in his endpoint
+note, although it was already available at the same commit.
+We thank the reviewers for pointing this out. Both the text and
+the rational checker now compare with the latter result. The
+contribution of the new weights is a factor above $1.217$, about
+$22\%$. The block-placement gain belongs to Rosa.
+
+We also clarified three details in Section 3. In case 1 we now use
+the actual direction of each swap to identify the only possible
+other source. In the average over outside elements we charge the
+loss $p\eta$ explicitly. In case 3 the inequality $u\le1/2$ and
+the arithmetic-geometric mean inequality remove an unnecessary
+loss of $4\eta$. The theorem and the certified lower bounds for
+$K$ are unchanged.
 
 ## What remains
 

@@ -21,8 +21,9 @@ de una mucho mayor. La copia puede avanzar de dos en dos, de tres
 en tres o con cualquier otro paso. Una misma progresión podría quedar
 dentro de varias copias. Contarla varias veces daría una garantía falsa.
 
-Partimos del trabajo de [David Rosa](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md).
-Para cada paso formamos bloques que no se solapan. Cuando dos pasos
+David Rosa ya había explicado en [su nota sobre los extremos](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/endpoints.md)
+cómo mejorar la [primera fórmula](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md) agrupando las listas en
+bloques. Aprovechamos esa mejora. Cuando dos pasos
 distintos podrían contar la misma progresión, repartimos entre ellos
 un presupuesto de una unidad. Usamos el orden de unos relojes aleatorios
 para demostrar que la suma de las partes nunca excede la unidad.
@@ -35,10 +36,17 @@ La demostración asigna a cada uno su parte.
 ## Qué se gana y qué queda pendiente
 
 En el régimen en que $m$ es cada vez mayor en proporción a $k$, el
-factor de la fórmula de Rosa pasa de aproximadamente **1,2238 a más
-de 2,45**. Con el mismo dato inicial podemos garantizar algo más del
-doble mediante esa fórmula. La mejora afecta a la garantía matemática.
-Las progresiones que hay en una lista concreta siguen siendo las mismas.
+coeficiente que obtuvo Rosa con los bloques pasa de aproximadamente
+**2,013 a más de 2,45** gracias al reparto con relojes. Es una mejora
+de alrededor del **22 %** en la garantía matemática. Las progresiones
+que hay en una lista concreta siguen siendo las mismas.
+
+El [dictamen público de Erdős Problem a Day](https://erdosproblemaday.com/submission/h1m1fz)
+del 26 de diciembre de 2026 confirma esta desigualdad general. Dos
+revisores de IA comprobaron la prueba por separado y nos señalaron
+que habíamos comparado con la primera versión de Rosa, que daba
+1,2238. Corregimos la atribución y la comparación. El caso de cuatro
+términos quedó fuera de esa revisión.
 
 Seguimos sin determinar cómo disminuye $\delta_k$ al aumentar $k$.
 El [argumento completo](PACKING.md) indica cuáles son los pasos

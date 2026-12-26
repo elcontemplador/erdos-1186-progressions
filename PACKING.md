@@ -18,14 +18,15 @@ may use $1$ in the numerator in place of $A(m;k)$. Here $J$ tends to
 infinity since a random colouring of $\lfloor 2^{k/3}\rfloor$ points
 has expected count less than one for large $k$.
 
-This more than doubles the constant in [David Rosa's Theorem 1](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md)
-(22 December 2026), approximately $1.2238$ in the same normalization.
-We use his setup of restricting the host steps and packing divisors.
-We lay the hosts end to end along residue classes and price the steps
-using a random ordering of their small prime factors. Packing windows
-along residue classes also appears in [Rosa's separate argument for
-length five](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/residue_packing.md). Here the block placement is used
-uniformly in $m,k$ with the new divisor weights.
+**Comparison.** [David Rosa's endpoint argument, Section 1](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/endpoints.md)
+(22 December 2026) already gives the block-placement gain $\zeta(2)$
+uniformly for general $m,k$. His coefficient $\zeta(2)Ce^{-\gamma}$
+is approximately $2.013$. It incorporates his [earlier Theorem 1](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md)
+with coefficient $Ce^{-\gamma}\simeq1.2238$. We retain the restricted
+range of host steps and the placement gain. Our contribution is the
+choice of divisor weights by exponential clocks and the use of
+unsuccessful permutations. This raises the coefficient by a factor
+of at least $1.217$, or about $22\%$, over the endpoint argument.
 The logarithmic loss remains. Rosa's Theorem 2 limits the order obtainable
 from weighted packings of this kind. This leaves the order of $\delta_k$
 as $k$ grows open.
@@ -190,10 +191,12 @@ failure probability to the combined success probability.
 1. **$c$ within $\eta$ of one selected mass $a$ or $b$.** Only one
    of the two swaps is available, by separation. The corresponding
    failure has a unique source. For example, if $|c-a|\le\eta$, the
-   failure has ending $(a,c,b)$. A second, shorter source would need
-   $|c-a-b|\le\eta$, impossible since $b>2\eta$. A second, longer source
-   would contain both the elements of masses $a,c$, contrary to
-   separation. The same applies with $a,b$ interchanged.
+   swap from $(a,b,c)$ to $(a,c,b)$ is downward. Our success
+   is therefore already the shorter possible source. A longer source
+   would contain both elements of masses $a,c$, contrary to separation.
+   If $|c-b|\le\eta$, the available swap from $(b,a,c)$ to $(b,c,a)$
+   is upward. A shorter source would require $|c-b-a|\le\eta$,
+   impossible since $a>2\eta$.
    When $c$ is close to $a$ we thus obtain at least
 
    $$
@@ -217,23 +220,20 @@ failure probability to the combined success probability.
    we have $a,b\le1-\varepsilon/2$. Thus
 
    $$
-   u\ge(1-4\eta)\frac{1+a}{2+a+b},\qquad
    \frac B{B+b-c}\ge\frac1{1-a+5\eta}
      \ge \frac{1-10\eta/\varepsilon}{1-a}
    $$
 
-   and the corresponding two bounds hold with the order reversed.
-   The combined relative credit is at least
+   with the corresponding bound for the other order after swapping
+   $a,b$. Write $v=(1-b)/(1-a)\le1$. As $u\le1/2$, the relative
+   credit for the two orders together is at least
 
    $$
-   \frac{(1-4\eta)(1-10\eta/\varepsilon)}{2(2+a+b)}
-    \left(\frac{(1+a)(1-b)}{1-a}+
-          \frac{(1+b)(1-a)}{1-b}\right)
-   \ \ge\ \frac12-7\eta/\varepsilon .
+   \frac{1-10\eta/\varepsilon}{2}
+   \left(uv+(1-u)/v\right)
+   \ \ge\ \frac{1-10\eta/\varepsilon}{4}(v+1/v)
+   \ \ge\ \frac12-5\eta/\varepsilon.
    $$
-
-   Indeed the parenthesis minus $2+a+b$ equals
-   $(a-b)((1+a)/(1-a)-(1+b)/(1-b))\ge0$.
 
 The conditional law of the first outside element assigns it probability
 $c/B$ in either order. If $v$ outside elements have masses within
@@ -242,10 +242,13 @@ since otherwise $1/v<a\le1/v+5\eta$, in an excluded interval. Their
 total probability is at most $a\lfloor1/a\rfloor+\eta/\varepsilon$.
 Writing $p$ for this probability, cases 1 to 3 give relative credit
 at least
-$
-\frac12-p(1/2-G(a,b))-7\eta/\varepsilon
+$$
+\frac12-p(1/2-G(a,b))-p\eta-5\eta/\varepsilon
 \ \ge\ h(a,b)-10\eta/\varepsilon.
-$
+$$
+Here $p\eta$ is the loss from case 1. The error in replacing $p$
+by $a\lfloor1/a\rfloor$ costs at most $\eta/(2\varepsilon)$ since
+$0\le 1/2-G\le1/2$, and $p\eta\le\eta$.
 
 Summing over all earlier orders and all outside elements gives success
 probability $P_B(S;a,b)$ for the unordered last pair. In fact all of
@@ -408,6 +411,11 @@ affine functions are log-convex. Expand $3+a+b=1+(1+a)+(1+b)$ to write
 the integrand as a sum of nonnegative multiples of products of these
 functions. Jensen now bounds the cell average below by evaluation at
 the centroid, where $a+b=(i+j+1)/n$ even for a half-square.
-To check the comparison with Rosa, the common factor $e^{-\gamma}$
-cancels. For an upper bound on $L$ after $i=N$ we use the telescoping
+For the comparison with [Rosa's general consequence](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/endpoints.md),
+both $\zeta(2)$ and $e^{-\gamma}$ cancel. In our notation
+$$
+C=15/8-\tfrac14\log(3/2)-\tfrac18\log(4/3)+L-\tfrac12\log 2.
+$$
+The rational checker compares $1+L+A+E$ from below with
+$1.217 C$ from above. For an upper bound on $L$ after $i=N$ we use the telescoping
 tail $\sum_{i>N}1/(i(i+1))=1/(N+1)$.

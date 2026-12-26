@@ -118,9 +118,13 @@ def lower_bound():
     rosa_upper = (
         F(15, 8) - log_bounds(2)[0] / 4 - log_bounds(3)[0] / 8 + upper_L - log_bounds(1)[0] / 2
     )
-    if zeta * (1 + L + a + b) <= 2 * rosa_upper:
+    # Relative to the general result in endpoints.md, both zeta(2)
+    # and exp(-gamma) cancel. All numerator errors go down and all
+    # denominator errors go up.
+    if rosa_upper <= 0 or 1 + L + a + b <= F(1217, 1000) * rosa_upper:
         raise ValueError("comparison")
-    print("More than twice the earlier factor, after cancelling exp(-gamma).")
+    factor = down((1 + L + a + b) / rosa_upper)
+    print("Ratio to Rosa's endpoints.md >=", 10**8 * factor // 1, "/ 10^8")
     return K
 
 
