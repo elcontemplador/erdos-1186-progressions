@@ -2,5 +2,7 @@ __pycache__/
 *.py[cod]
 .venv/
 *.dll
+*.lib
+*.pdb
 *.so
 .ruff_cache/

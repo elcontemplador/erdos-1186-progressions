@@ -2,7 +2,7 @@
 
 **elcontemplador · Erdős problem 1186 · Partial results · 26 December 2026**
 
-[Resumen en español](EN_RESUMEN.md) · [Growing lengths](PACKING.md) · [Four terms](four/FOUR.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
+[Resumen en español](EN_RESUMEN.md) · [Growing lengths](PACKING.md) · [Four terms](four/FOUR.md) · [Five terms](five/FIVE.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
 
 Colour $1,\ldots,n$ red or blue. Count each pair $a,d\ge1$ with $a+(k-1)d\le n$
 once if $a,a+d,\ldots,a+(k-1)d$ are all the same colour. Let $A(n;k)$ be
@@ -94,6 +94,21 @@ Both full checks give $0.005777842920327$ rounded down. The proof uses
 integer arithmetic for every matrix comparison. Floating point is used
 to propose integer factors. The [optional search code](four/search/)
 is independent of the verification commands.
+
+## Eight unavoidable five-term progressions on 186 sites
+
+We obtain $A(186;5)=8$ even if only steps up to 45 count.
+A weighted sum of these finite inequalities gives
+$\delta_5>0.000055680$. The [proof](five/FIVE.md) builds on
+[David Rosa's finite interval](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/joint.md)
+$6\le A(186;5)\le8$ and uses his upper example. We allow more
+window placements inside each residue chain.
+
+See the [replay instructions](five/README.md) for the two complete
+enumerations and the two exact checks of the packing. The arithmetic
+checks take seconds. One full finite enumeration took about 34 minutes
+on six worker threads here. We have checked the five-term result
+internally. It was added after the external review below.
 
 ## External review of the general inequality
 

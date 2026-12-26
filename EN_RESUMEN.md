@@ -69,3 +69,24 @@ números tienen que conservar su color en todas las listas.
 Dos programas comprobaron el resultado con recuentos distintos. Un
 tercero revisó ejemplos pequeños de uno en uno y detectó 38 errores
 introducidos de forma deliberada. Son controles internos con IA.
+
+## Cinco números del mismo color en una lista de 186
+
+Si pintas del 1 al 186 con dos colores, **siempre hay al menos ocho**
+grupos de cinco números del mismo color e igualmente espaciados.
+Se cuentan también los grupos que comparten números. David Rosa ya
+había encontrado una forma de pintar la lista con exactamente ocho.
+La parte que faltaba era descartar cualquier forma de conseguir siete.
+
+Hicimos dos búsquedas. Una iba poniendo colores desde un extremo de la
+lista y la otra empezaba en el centro. Al comparar ambas, coincidieron
+una por una en más de 14 millones de configuraciones de una de las dos
+mitades, la de los índices pares. Las dos descartaron el siete.
+
+Al usar muchas listas de 186 dentro de una lista más larga, el mismo
+grupo puede aparecer varias veces. [La prueba](five/FIVE.md) explica
+cómo repartir el peso de cada copia sin contar de más. Para todo
+tamaño suficientemente grande, el número de grupos supera 0,000055680
+veces el cuadrado de la longitud. El tamaño a partir del que vale esa
+garantía queda por determinar. Esta parte es posterior al dictamen
+externo sobre la desigualdad general.

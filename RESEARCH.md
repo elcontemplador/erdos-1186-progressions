@@ -99,6 +99,36 @@ the arithmetic-geometric mean inequality remove an unnecessary
 loss of $4\eta$. The theorem and the certified lower bounds for
 $K$ are unchanged.
 
+## Five-term progressions
+
+The search in [Rosa's joint note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/joint.md)
+left one main case at length 186, with three internal hits on
+the less expensive parity class. We included all smaller cases
+in a new search and used its step-44 results as positive controls.
+At step cutoff 45 no word has seven or fewer hits. An extension
+already given by Rosa attains eight including the last step 46.
+
+The straight left-to-right completion was very slow. Installing
+a suffix before the reversed prefix and reserving future binary
+conflicts made the second enumeration tractable. Early development
+runs outgrew five storage buffers. Those batches were repeated
+with enlarged buffers. We also corrected an error in the class comparison helper before
+the complete comparison. Separate AI audits challenged both the proof and its
+implementation. We then replayed the two [distributable programs](five/README.md)
+from scratch in a clean directory, with no intermediate files.
+The middle-out and prefix searches took 2,053 and 4,014 seconds,
+respectively, with six worker threads. They agreed byte for byte
+on 14,480,106 fixed classes and matched all 240 controls.
+
+[Rosa's packing](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/residue_packing.md)
+gave $\delta_5>0.0000457145$. The placement rule in [our proof](five/FIVE.md)
+uses periodic, separated starts. We used numerical linear optimization
+to propose profiles, retaining rational weights only. A 145-band
+calculation first gave $0.000053908$. The 261-band certificate supplied
+here proves $0.000055680$ by both an endpoint formula and a direct
+sum over lengths. Thirteen defective certificates failed both checks.
+This investigation is separate from the external verdict h1m1fz.
+
 ## What remains
 
 Improving the coefficient further cannot remove the logarithmic loss in
