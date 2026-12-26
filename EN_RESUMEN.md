@@ -55,7 +55,7 @@ Los [controles](controls.py) incluyen las 512 coloraciones del ejemplo.
 
 ## Otra manera de repartir la cuenta
 
-En la [prueba nueva](labels/FOUR_LABELS.md) nos fijamos en los factores
+En la [prueba con cuatro primos](labels/FOUR_LABELS.md) nos fijamos en los factores
 primos del paso de cada copia. Seleccionamos las copias con hasta
 cuatro factores de cierto tamaño y usamos sus logaritmos como pesos.
 La pregunta clave es cuánto podemos asignarles en total si varias
@@ -75,6 +75,26 @@ del **35 %** frente al valor de 2,013 de Rosa. Una [prueba más corta](labels/PA
 llega a **2,5627** sin la búsqueda de familias pequeñas. Las dos pruebas
 han pasado controles internos. El dictamen enlazado arriba se refiere
 a la prueba anterior de 2,45.
+
+## Cómo quitar el límite de cuatro primos
+
+Con la [nueva demostración](rank/README.md) podemos empezar con
+cualquier límite fijo de primos y luego ir aumentándolo. El coeficiente
+supera **2,866035**. Es una mejora aproximada del **42 %** respecto a los
+2,013 de Rosa. Este porcentaje compara dos garantías teóricas.
+
+El paso decisivo consiste en estudiar qué pasa cuando movemos un poco
+el peso de unos participantes a otros en un reparto óptimo. Si un
+cambio pequeño en cualquier dirección lo empeora o lo mantiene,
+las relaciones entre los grupos quedan muy restringidas. Concluimos
+que, entre los repartos óptimos, siempre hay uno que concentra todo el
+peso en un único grupo, a partes iguales. Así podemos demostrar el
+límite del presupuesto sin enumerar las familias pequeñas.
+
+La [prueba de ese paso](rank/RANK.md) es algebraica. El [programa](rank/rank_check.py)
+solo se usa para comprobar la cifra decimal. Esta ampliación ha pasado
+la revisión interna. El dictamen externo enlazado arriba sigue
+correspondiendo a la primera prueba, la de 2,45.
 
 ## Una segunda cuenta, para cuatro números
 

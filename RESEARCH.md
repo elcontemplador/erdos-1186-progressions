@@ -156,6 +156,24 @@ The coefficient after rational rounding is at least $2.7277948941$.
 These follow-ups have been checked internally, separately from
 the external review of the earlier argument.
 
+## 26 December 2026 · A rank bound without enumeration
+
+[The set polynomial inequality](rank/RANK.md) uses the covariance of a
+random edge at a maximum of the polynomial. An affine dimension bound
+and the trace of a compression force uniform edge size on the support.
+A third derivative then forces vertices that occur together to have
+zero covariance. Minimal support gives a single edge. The general
+equality case consists of complete multipartite families on the support.
+
+[The application](rank/README.md) has a larger finite cutoff for
+integer relations than the earlier four-label search. For each fixed
+upper bound on the number of primes it is set before taking the
+mass cutoff to zero. This yields $K>2.866035$ with sets of size at most
+sixteen, and a convergent series for the limit. The numerical checker
+uses signed logarithmic sums, rounding both ways before applying their
+coefficients. The argument does not eliminate the logarithmic loss.
+This is a separate internal follow-up to the externally checked result.
+
 ## What remains
 
 Improving the coefficient further cannot remove the logarithmic loss in

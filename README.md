@@ -2,7 +2,7 @@
 
 **elcontemplador · Erdős problem 1186 · Partial results · 26 December 2026**
 
-[Resumen en español](EN_RESUMEN.md) · [Growing lengths](labels/FOUR_LABELS.md) · [Four terms](four/FOUR.md) · [Five terms](five/FIVE.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
+[Resumen en español](EN_RESUMEN.md) · [Growing lengths](rank/README.md) · [Four terms](four/FOUR.md) · [Five terms](five/FIVE.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
 
 Colour $1,\ldots,n$ red or blue. Count each pair $a,d\ge1$ with $a+(k-1)d\le n$
 once if $a,a+d,\ldots,a+(k-1)d$ are all the same colour. Let $A(n;k)$ be
@@ -18,26 +18,35 @@ Uniformly as $J\to\infty$ we obtain
 
 $$
 \delta_k\ \ge\ (K-o(1))\frac{A(m;k)}
-{2(m-1)(m-k+1)\log J},\qquad K>2.72779.
+{2(m-1)(m-k+1)\log J},\qquad K>2.866035.
 $$
 
 [David Rosa's endpoint argument, Section 1](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/endpoints.md)
 already gives the factor $\zeta(2)$ from placing blocks uniformly for
 general $m,k$. This brings his [earlier coefficient](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md)
 from about $1.2238$ to about **$2.013$**. We use that placement gain.
-[The new argument](labels/FOUR_LABELS.md) uses at most four small
-prime factors of a host step. Its main lemma bounds a polynomial on
-families of sets with the same sum of labels. It raises the coefficient
-from about $2.013$ to **more than $2.72779$**, a gain of about **35%**.
-A [shorter route through complementary pairs](labels/PAIRS.md) gives
-$K>2.5627$ without a search over small families. Both are internally
-checked follow-ups to the original $2.45$ result. The coefficient is
+[The rank argument](rank/README.md) increases this coefficient to
+**more than $2.866035$**, a gain of about **42%** over $2.013$. It
+allows any fixed number of small prime factors of a host step, then
+takes a limit. The [set polynomial lemma](rank/RANK.md) uses derivatives
+through order three and covers sets of different sizes. It needs no
+enumeration. This follow-up has been reviewed internally.
+
+The coefficient is
 asymptotic, with natural logarithms and the same logarithmic loss as
 before. A useful special case is $m=W_2(k)$ with $A(m;k)\ge1$.
 
 ## How to check it
 
-For the new result, read [FOUR_LABELS.md](labels/FOUR_LABELS.md).
+Read [RANK.md](rank/RANK.md) and its [application](rank/README.md).
+For the numerical constant run `python -I -B rank/rank_check.py` with
+Python 3.10 or later. It uses only rational arithmetic.
+
+### Earlier intermediate bounds
+
+The [four-label method](labels/FOUR_LABELS.md) gives a coefficient
+above $2.72779$. A [shorter route through complementary pairs](labels/PAIRS.md)
+gives $K>2.5627$ without searching over small families.
 The first two programs below independently rule out small supports.
 One uses rank modulo two. The other works with integer elimination
 and successive differences of labels. The last two check the numerical
