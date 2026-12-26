@@ -44,3 +44,20 @@ Seguimos sin determinar cómo disminuye $\delta_k$ al aumentar $k$.
 El [argumento completo](PACKING.md) indica cuáles son los pasos
 teóricos, y el [código](packing_check.py) permite comprobar el factor.
 Los [controles](controls.py) incluyen las 512 coloraciones del ejemplo.
+
+## Una segunda cuenta, para cuatro números
+
+Ahora buscamos grupos como 2, 5, 8 y 11. Para una lista muy larga, la
+[segunda prueba](four/FOUR.md) garantiza más de $n^2/174$ grupos si
+la lista tiene $n$ números. La cota anterior que usamos de referencia
+era $n^2/300$. Ambas garantías se entienden para listas suficientemente
+largas. No sabemos a partir de qué tamaño se cumple la nueva garantía.
+
+La idea es anotar los costes en varias listas y pasar una parte del
+coste de una lista a otra cuando comparten posiciones. Al sumar todo,
+cada traspaso se cancela. Es una manera de aprovechar que los mismos
+números tienen que conservar su color en todas las listas.
+
+Dos programas comprobaron el resultado con recuentos distintos. Un
+tercero revisó ejemplos pequeños de uno en uno y detectó 38 errores
+introducidos de forma deliberada. Son controles internos con IA.

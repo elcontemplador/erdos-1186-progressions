@@ -47,6 +47,28 @@ unreviewed or unindexed work.
    integrand, monotonicity and a finer grid. The controls include
    altered claims large enough to break the unit budget.
 
+## Four-term progressions
+
+The fixed-length calculation begins with [Dano's work](https://erdosproblemaday.com/submission/mj72zs)
+and the [dyadic argument of David Rosa](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/chains.md).
+We retain the quadratic form on six residue classes. One obstacle
+with a common price is that all balanced splits are charged in the
+same way. The three perfect matchings separate these costs while
+preserving cancellation on odd splits. An initial bound using only
+relative steps $1,2,4$ passed $1/220$. Adding $3,6,12$ and common
+pattern prices passed $1/200$. The [sixteen-step argument](four/FOUR.md)
+passes $1/174$. Coarse floating estimates were used to select candidates.
+The numerical proof is recomputed from integer witnesses.
+
+During review the checkers' last threshold was found to be weaker than
+the number in the text, even though the printed values supported the
+claim. Both checkers now explicitly test the theorem, the two rational
+costs and the lower bound rounded down to fifteen decimals. The
+[controls](four/controls.py) compare the two recurrences with complete
+enumeration on words of fourteen signs and the transfer cancellation
+with direct sums through length 700. They also reject 38 selected
+malformations of the data or proposed factors.
+
 ## What remains
 
 Improving the coefficient further cannot remove the logarithmic loss in

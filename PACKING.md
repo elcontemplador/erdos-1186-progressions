@@ -21,8 +21,11 @@ has expected count less than one for large $k$.
 This more than doubles the constant in [David Rosa's Theorem 1](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md)
 (22 December 2026), approximately $1.2238$ in the same normalization.
 We use his setup of restricting the host steps and packing divisors.
-Two changes are to lay the hosts end to end along residue classes and to
-price the steps using a random ordering of their small prime factors.
+We lay the hosts end to end along residue classes and price the steps
+using a random ordering of their small prime factors. Packing windows
+along residue classes also appears in [Rosa's separate argument for
+length five](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/residue_packing.md). Here the block placement is used
+uniformly in $m,k$ with the new divisor weights.
 The logarithmic loss remains. Rosa's Theorem 2 limits the order obtainable
 from weighted packings of this kind. This leaves the order of $\delta_k$
 as $k$ grows open.

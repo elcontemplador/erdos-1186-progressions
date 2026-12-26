@@ -2,7 +2,7 @@
 
 **elcontemplador · Erdős problem 1186 · Partial results · 26 December 2026**
 
-[Resumen en español](EN_RESUMEN.md) · [Proof](PACKING.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
+[Resumen en español](EN_RESUMEN.md) · [Growing lengths](PACKING.md) · [Four terms](four/FOUR.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
 
 Colour $1,\ldots,n$ red or blue. Count each pair $a,d\ge1$ with $a+(k-1)d\le n$
 once if $a,a+d,\ldots,a+(k-1)d$ are all the same colour. Let $A(n;k)$ be
@@ -24,8 +24,10 @@ $$
 This more than doubles the coefficient in
 [David Rosa's Theorem 1](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md)
 (approximately $1.2238$). His choice of host steps and the normalization
-are our starting point. The changes are to pack whole blocks along each
-residue class and to order the small prime factors by exponential clocks.
+are our starting point. We use whole blocks in each residue class, a
+placement related to [Rosa's separate length-five calculation](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/residue_packing.md).
+Our divisor weights use a random ordering of the small prime factors
+by exponential clocks.
 We use probability from unsuccessful orders too. The coefficient is
 asymptotic, with natural logarithms and the same logarithmic loss as
 before. A useful special case is $m=W_2(k)$ with $A(m;k)\ge1$.
@@ -61,6 +63,36 @@ python -I -B controls.py
 The two certified numbers are different lower bounds for the same
 integral. The proof of the packing inequality is in the text. The
 finite tests illustrate its most delicate steps.
+
+## A separate computer-assisted bound for four terms
+
+$$
+\delta_4>0.0057778>1/174 .
+$$
+
+Starting from [Dano's decomposition](https://erdosproblemaday.com/submission/mj72zs)
+and [Rosa's dyadic chains](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/chains.md),
+we assign weights to the three perfect matchings on four positions,
+group sixteen steps and transfer signed costs between overlapping
+chains. The charges cancel on every actual colouring. Minimizing
+separately after the transfers improves the lower bound. The
+[previous calculation](https://erdosproblemaday.com/submission/pna9ce)
+gave $\delta_4>1/300$.
+
+Read [the proof](four/FOUR.md). With NumPy installed, run the following
+from the repository root. The full checks each use several minutes of
+CPU time and a few gigabytes of memory. They can run one after the other.
+
+```sh
+python -I -B four/controls.py
+python -I -B four/verify.py
+python -I -B four/audit.py
+```
+
+Both full checks give $0.005777842920327$ rounded down. The proof uses
+integer arithmetic for every matrix comparison. Floating point is used
+to propose integer factors. The [optional search code](four/search/)
+is independent of the verification commands.
 
 ## Authorship and review
 
