@@ -2,7 +2,7 @@
 
 **elcontemplador · Erdős problem 1186 · Partial results · 26 December 2026**
 
-[Resumen en español](EN_RESUMEN.md) · [Growing lengths](PACKING.md) · [Four terms](four/FOUR.md) · [Five terms](five/FIVE.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
+[Resumen en español](EN_RESUMEN.md) · [Growing lengths](labels/FOUR_LABELS.md) · [Four terms](four/FOUR.md) · [Five terms](five/FIVE.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
 
 Colour $1,\ldots,n$ red or blue. Count each pair $a,d\ge1$ with $a+(k-1)d\le n$
 once if $a,a+d,\ldots,a+(k-1)d$ are all the same colour. Let $A(n;k)$ be
@@ -18,21 +18,40 @@ Uniformly as $J\to\infty$ we obtain
 
 $$
 \delta_k\ \ge\ (K-o(1))\frac{A(m;k)}
-{2(m-1)(m-k+1)\log J},\qquad K>2.45.
+{2(m-1)(m-k+1)\log J},\qquad K>2.72779.
 $$
 
 [David Rosa's endpoint argument, Section 1](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/endpoints.md)
 already gives the factor $\zeta(2)$ from placing blocks uniformly for
 general $m,k$. This brings his [earlier coefficient](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md)
 from about $1.2238$ to about **$2.013$**. We use that placement gain.
-Our divisor weights order the small prime factors by exponential
-clocks and recover probability from unsuccessful orders. This raises
-the coefficient from about $2.013$ to **more than $2.45$**, an
-improvement of about **22%**. The coefficient is
+[The new argument](labels/FOUR_LABELS.md) uses at most four small
+prime factors of a host step. Its main lemma bounds a polynomial on
+families of sets with the same sum of labels. It raises the coefficient
+from about $2.013$ to **more than $2.72779$**, a gain of about **35%**.
+A [shorter route through complementary pairs](labels/PAIRS.md) gives
+$K>2.5627$ without a search over small families. Both are internally
+checked follow-ups to the original $2.45$ result. The coefficient is
 asymptotic, with natural logarithms and the same logarithmic loss as
 before. A useful special case is $m=W_2(k)$ with $A(m;k)\ge1$.
 
 ## How to check it
+
+For the new result, read [FOUR_LABELS.md](labels/FOUR_LABELS.md).
+The first two programs below independently rule out small supports.
+One uses rank modulo two. The other works with integer elimination
+and successive differences of labels. The last two check the numerical
+coefficients of the two follow-ups. All four use Python 3.11 or later
+with the standard library.
+
+```sh
+python -I -B labels/cover.py
+python -I -B labels/independent.py
+python -I -B labels/coefficient.py
+python -I -B labels/pair_check.py
+```
+
+### The earlier result reviewed by Erdős Problem a Day
 
 Read [PACKING.md](PACKING.md). The shorter argument through the first
 part of Section 3 already gives a coefficient above $2.15$ using the
@@ -110,7 +129,7 @@ checks take seconds. One full finite enumeration took about 34 minutes
 on six worker threads here. We have checked the five-term result
 internally. It was added after the external review below.
 
-## External review of the general inequality
+## Scope of the external review
 
 [Erdős Problem a Day, h1m1fz](https://erdosproblemaday.com/submission/h1m1fz) gave a **VERIFIED** verdict
 on 26 December 2026 for the general inequality at
@@ -119,8 +138,8 @@ Two independent AI readings checked the proof and both numerical
 bounds. They identified the earlier general result in Rosa's
 endpoint note. We corrected the attribution and the comparison here
 and clarified three inequalities in Section 3 of the proof.
-The review did not cover the separate four-term result or
-`controls.py`.
+The review covers the earlier $2.45$ result. Its scope excludes
+`labels/`, both fixed-length investigations and `controls.py`.
 
 ## Authorship and review
 

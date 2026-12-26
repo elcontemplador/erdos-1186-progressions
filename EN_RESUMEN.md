@@ -53,6 +53,29 @@ El [argumento completo](PACKING.md) indica cuáles son los pasos
 teóricos, y el [código](packing_check.py) permite comprobar el factor.
 Los [controles](controls.py) incluyen las 512 coloraciones del ejemplo.
 
+## Otra manera de repartir la cuenta
+
+En la [prueba nueva](labels/FOUR_LABELS.md) nos fijamos en los factores
+primos del paso de cada copia. Seleccionamos las copias con hasta
+cuatro factores de cierto tamaño y usamos sus logaritmos como pesos.
+La pregunta clave es cuánto podemos asignarles en total si varias
+copias cuentan la misma progresión.
+
+Imagina que hay un reparto que se pasa del presupuesto. Elegimos el
+que más se pasa y, si hay empate, el que usa menos participantes. En ese
+caso cualquier pareja de participantes tiene que aparecer junta en algún
+grupo. De lo contrario podríamos reunir el peso de los dos en uno solo.
+El argumento algebraico descarta los repartos con doce participantes
+o más. Cuando hay entre cinco y once, dos programas han explorado todas las
+opciones necesarias siguiendo rutas distintas y tampoco queda ningún
+caso posible.
+
+Con ese control la constante supera **2,72779**, una mejora de alrededor
+del **35 %** frente al valor de 2,013 de Rosa. Una [prueba más corta](labels/PAIRS.md)
+llega a **2,5627** sin la búsqueda de familias pequeñas. Las dos pruebas
+han pasado controles internos. El dictamen enlazado arriba se refiere
+a la prueba anterior de 2,45.
+
 ## Una segunda cuenta, para cuatro números
 
 Ahora buscamos grupos como 2, 5, 8 y 11. Para una lista muy larga, la

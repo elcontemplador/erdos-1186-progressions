@@ -129,6 +129,33 @@ here proves $0.000055680$ by both an endpoint formula and a direct
 sum over lengths. Thirteen defective certificates failed both checks.
 This investigation is separate from the external verdict h1m1fz.
 
+## Complementary pairs and a polynomial bound
+
+After the external review we tried to avoid case analysis of the
+last three exponential clocks. The [first route](labels/PAIRS.md)
+uses equal sums in the limit. Pair partners split into disjoint
+groups and a larger edge can use only one vertex per group.
+Induction on set size gives a new coefficient above $2.5627$.
+
+The [second route](labels/FOUR_LABELS.md) uses at most four primes.
+A minimum-support maximizer of the polynomial would have to cover
+every pair of its vertices. Summing derivatives eliminates all
+support sizes from twelve on. A first attempt using the ordering
+of labels alone left spurious covers even on five vertices.
+We added the consequences of linear independence within a chosen
+edge. There are finitely many forbidden small-coefficient relations,
+and the limiting measure lost by cutting them out is zero.
+
+The first draft used elimination modulo a large prime. Rank modulo
+two alone suffices when combined with the ordering and cancellation
+tests. The published search has no visit cap and raises an error on
+the first surviving cover. A separately implemented audit uses
+integer arithmetic on the increments of the labels. It finds 889
+candidate covers before the last rank test and eliminates all of them.
+The coefficient after rational rounding is at least $2.7277948941$.
+These follow-ups have been checked internally, separately from
+the external review of the earlier argument.
+
 ## What remains
 
 Improving the coefficient further cannot remove the logarithmic loss in
