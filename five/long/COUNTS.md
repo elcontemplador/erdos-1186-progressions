@@ -10,7 +10,9 @@ We checked the two shorter exclusions for 187 and 188 with two generators. Limit
 
 For five internal hits the central search visited 21,766,915,933,513 nodes. It produced 175,399,098 leaves and 350,798,065 oriented records. The two completions used different orders of the free sites and returned the same 2,624,604 words at length 188 with at most eleven hits through step 45. That total includes a budget test on the fixed parity as described in [FINITE §2](FINITE.md#2-reduction-by-parity). The counts by cost, orientation convention, full word digest and extensions are in [§6](FINITE.md#6-the-188-site-list-and-its-extensions).
 
-The central enumeration is sufficient for the five-hit input. A second generation from prefixes is an independent check. The normalized 93-site list for cap five has digest
+The central enumeration is sufficient for the five-hit input. An independent generation from prefixes visited 87,443,423,835,448 nodes. We grouped the central records by their 14-bit prefixes after normalization. Sorting both sets within 512 batches gave an entry-by-entry match for all 350,798,065 oriented records including their costs. This comparison used its own ordering. The [prefix aggregation log](prefix-log.txt) records the further check using this second generation as input to the alternating completion. We loaded all 512 locally computed batches and compared the sorted outputs to the central search, word by word. Both 187-site lists were empty. All 2,624,604 outputs at 188 matched. Times in this log are for reading and comparing the saved results. The command with $\texttt{replay.py both}$ in [the guide](README.md) runs both calculations and comparisons from scratch when given a fresh directory.
+
+The normalized 93-site list for cap five has digest
 
 ~~~text
 359249939c33a622e3d3db92ced84b671c2fac4f30f7fbb8cfb5bc066c0e01e2
@@ -63,5 +65,7 @@ The two evaluations of the 84,707 plan rows use different lower sums. Their floo
 For the [effective threshold](EFFECTIVE.md), the computation has 155 constant position intervals and 13,001 periodic intervals. The lower main term rounded down at scale $10^{15}$ is 101137092683. The upper variation rounded up term by term at scale $10^8$ is 40664265692. A separate summation using the signed jumps with the final drop included gave the same integers.
 
 ## 4. Scope
+
+The [log of the final joint check](run-log.txt) records the aggregation of all four searches. A local driver read the batches in the order 5, 6, 8, 7 as they became available and passed them to the analysis in [weighted.py](weighted.py). The times cover reading, waiting for final batches and checking the output. They exclude the work of generating the batches. Each summary contains a list of four totals in order, namely generation visits, fixed words with placement, completion visits and outputs. The first zero in row 5 stands for the separately counted 93-site enumeration. Each parity digest uses the concatenated sorted ASCII words before filtering, normalized to end the fixed class in zero. The final placement check covers only [the first branch at 195](SHIELD.md).
 
 We used separate enumeration and completion jobs with local checkpoints to share expensive fixed lists between budgets. The published programs integrate those steps and can start with empty storage. The long searches used optimized builds. We compared intermediate data, tested the integrated routines on selected batches and ran the controls with portable builds. The [full case at 195](SHIELD.md) has only partial search coverage. Its second branch is not an input to any bound here.

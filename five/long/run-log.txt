@@ -1,0 +1,96 @@
+reading 5 0.0
+batches 256 19.0
+batches 512 35.9
+summary 5 budget 14 512 512 [0, 212684556, 2737542442620, 385962] 35.9
+parity 0 385962 7a342d3a56b255df2491fcbde364953974cd08acab8be88c73434be31865cf87
+parity 1 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+checked 5 0 [((12, 6), 4), ((12, 7), 9), ((12, 8), 29), ((12, 9), 24), ((12, 10), 22), ((13, 4), 7), ((13, 5), 25), ((13, 6), 89), ((13, 7), 286), ((13, 8), 1152), ((13, 9), 2088), ((13, 10), 5200), ((13, 11), 5607), ((13, 12), 3858), ((14, 2), 1), ((14, 3), 53), ((14, 4), 183), ((14, 5), 493), ((14, 6), 1564), ((14, 7), 4744), ((14, 8), 16723), ((14, 9), 35365), ((14, 10), 87956), ((14, 11), 121657), ((14, 12), 96314), ((14, 13), 937)]
+analysed 5 51.8
+reading 6 51.8
+batches 256 10.4
+batches 512 17.8
+batches 768 24.7
+batches 1024 34.5
+batches 1280 44.0
+batches 1536 50.8
+batches 1792 58.7
+batches 2048 66.1
+summary 6 budget 14 2048 2048 [5756793408733, 705291336, 538547236612, 653329] 66.1
+parity 0 299720 0104c2f09b25abba8ac0dcddf01fd979ca0f27d5b982bc36e1241764b1bd2c1a
+parity 1 353609 8374cc4c20f44618bfe52e2f0d1763f17ce0b2d3b6dd08c04709df8e3b3e547c
+checked 6 0 [((14, 10), 48), ((14, 11), 2672), ((14, 12), 114296), ((14, 13), 181233)]
+checked 6 1 [((14, 11), 2672), ((14, 12), 130585), ((14, 13), 218774)]
+analysed 6 209.6
+awaiting tmp\ebc2\4049.json 210.1
+awaiting tmp\ebc2\4055.json 222.1
+awaiting tmp\ebc2\4056.json 225.1
+awaiting tmp\ebc2\4059.json 258.1
+awaiting tmp\ebc2\4062.json 276.2
+awaiting tmp\ebc2\4063.json 288.2
+awaiting tmp\ebc2\4065.json 294.2
+awaiting tmp\ebc2\4066.json 306.2
+awaiting tmp\ebc2\4068.json 321.2
+awaiting tmp\ebc2\4071.json 342.2
+awaiting tmp\ebc2\4073.json 378.3
+awaiting tmp\ebc2\4077.json 399.3
+awaiting tmp\ebc2\4078.json 417.4
+awaiting tmp\ebc2\4080.json 435.4
+awaiting tmp\ebc2\4083.json 447.4
+awaiting tmp\ebc2\4085.json 462.4
+awaiting tmp\ebc2\4087.json 477.4
+awaiting tmp\ebc2\4088.json 489.4
+awaiting tmp\ebc2\4091.json 507.5
+awaiting tmp\ebc2\4093.json 534.5
+reading 8 546.5
+batches 256 0.7
+batches 512 1.0
+batches 768 1.2
+batches 1024 1.4
+batches 1280 2.0
+batches 1536 2.2
+batches 1792 2.5
+batches 2048 2.8
+batches 2304 3.2
+batches 2560 3.3
+batches 2816 4.2
+batches 3072 4.7
+batches 3328 5.6
+batches 3584 5.7
+batches 3840 6.4
+batches 4096 7.4
+summary 8 budget 14 4096 4096 [5760028407068, 492130190, 46261478945, 1687640] 7.4
+parity 0 843820 80e1bdb3226c78363247a4425b72d417a01bf2f7a9cd53cd87b58c6bfcfa3e78
+parity 1 843820 e0313ee1b422e45901dae465db4a0dc01899812786f1c53c51fc765dce1a9842
+checked 8 0 [((14, 14), 843820)]
+checked 8 1 [((14, 14), 843820)]
+analysed 8 793.6
+reading 7 793.9
+batches 256 0.1
+batches 512 0.2
+batches 768 0.3
+batches 1024 0.5
+batches 1280 0.6
+batches 1536 0.7
+batches 1792 0.8
+batches 2048 0.9
+batches 2304 1.0
+batches 2560 1.2
+batches 2816 1.3
+batches 3072 1.4
+batches 3328 1.5
+batches 3584 1.6
+batches 3840 1.7
+batches 4096 1.8
+summary 7 budget 14 4096 4096 [14575345643437, 2543359708, 262558502890, 0] 1.8
+parity 0 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+parity 1 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+checked 7 0 []
+checked 7 1 []
+analysed 7 796.0
+orientations up to colour, through 13 hits 33618 228 0
+Full counts at 193 for those extensions [(17, 228)]
+Root classes up to reflection and colour 1231997
+Oriented, up to colour, through 14 hits [((192, 12), 134), ((192, 13), 33484), ((192, 14), 2429492), ((193, 13), 228), ((193, 14), 44880), ((194, 14), 342)]
+Full counts at 194 among them [(18, 342)]
+Both placements, visits through full cost 15 [((192, 12), 4), ((192, 13), 464), ((192, 14), 2014584), ((192, 15), 146234), ((193, 14), 748), ((193, 15), 2092896), ((194, 15), 384)]
+all four, including both placements for cheap 192-window at 195 923.5
