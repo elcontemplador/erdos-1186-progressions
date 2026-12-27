@@ -28,14 +28,31 @@ The identifiers in the table are the numbers used with the option $\texttt{--par
 |---:|---:|---:|---:|
 | 5 | 212,684,556 | 2,737,542,442,620 | 385,962 |
 | 6 | 705,291,336 | 538,547,236,612 | 653,329 |
-| 7 | pending | pending | pending |
-| 8 | pending | pending | pending |
+| 7 | 2,543,359,708 | 262,558,502,890 | 0 |
+| 8 | 492,130,190 | 46,261,478,945 | 1,687,640 |
+
+In the same order the last three generators visited 5,756,793,408,733, 14,575,345,643,437 and 5,760,028,407,068 nodes. Rows 5 and 6 were checked in 512 and 2,048 batches, rows 7 and 8 in 4,096 each. In the 96-bit searches the largest total at depth 75 in any one of these batches was 211,174,863, at row 7. We obtained no completed word in that row. Thus all possible violations with a tied internal cost of seven and at most one hit of step 44 are excluded. Row 8 instead returned 843,820 words for each placement before removing duplicate orientations.
 
 For the separate total-cost-thirteen control, row 5 had 18,428 outputs, and row 6 had none. In both rows we checked that tightening both inequalities in the total-cost-fourteen run gives exactly the smaller lists before filtering. The separate search can be omitted in a reproduction. Restoring both orientations gives **33,618 words** up to colour. Of these 134 have twelve hits and 33,484 have thirteen. We checked all 67,236 one-site extensions. Exactly 228 have truncated cost thirteen, each with seventeen hits in full, and none have fewer than thirteen. All 456 extensions of these 228 have truncated cost at least fourteen.
 
 ### Additional four-row calculation
 
-Final joint counts pending.
+All four rows give 1,231,997 distinct 192-site roots up to reversal and colour exchange, after the $q\le r$ filter. Restoring orientations but still identifying colour exchange gives the following counts. We append at the right and retain words of cost at most fourteen, counting steps 1 through 45.
+
+| Sites | $T=12$ | $T=13$ | $T=14$ |
+|---:|---:|---:|---:|
+| 192 | 134 | 33,484 | 2,429,492 |
+| 193 | 0 | 228 | 44,880 |
+| 194 | 0 | 0 | 342 |
+| 195 | 0 | 0 | 0 |
+
+All 342 survivors at 194 have exactly eighteen hits when the longer steps are also counted. Any colouring with at most fourteen full hits would have occurred on this list. The [example with fifteen](witness.py) therefore gives the exact full minimum at 194. At 195 the empty list and the example with fifteen truncated hits give the exact truncated minimum. We do not obtain the exact full minimum there.
+
+A separate recount used one byte per colour and direct comparisons of five letters on every 192-site output. It checked the costs and the number of hits at step 44 before deduplicating. It tried both appended letters in each orientation and recounted the surviving extensions. For comparing runs, the sorted 2,463,110 oriented 192-site words, each normalized to start with zero and concatenated as ASCII without separators, have SHA-256
+
+~~~text
+90a82b69e2b6627ae3bca7e8b948987cade5f92462aab3b3144c79cebaf2e7ab
+~~~
 
 ## 3. Checkers and controls
 

@@ -1,6 +1,6 @@
 # Replaying the five-term calculation
 
-[Proof](FIVE.md) · [Top-level record](../RESEARCH.md)
+[Proof at width 186](FIVE.md) · [Longer windows and stronger bound](long/README.md) · [Top-level record](../RESEARCH.md)
 
 For a two-colouring of 186 positions the smallest number of
 monochromatic progressions of five terms is **eight**. This stays

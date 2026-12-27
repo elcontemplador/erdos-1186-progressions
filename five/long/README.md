@@ -6,7 +6,7 @@
 
 Count monochromatic five-term arithmetic progressions in a two-colouring of $1,\ldots,n$, once per start and **positive** step. Write $A(n;5)$ for the minimum. The corresponding truncated count uses only steps up to 45. The two minima already differ at 193.
 
-**Draft status.** The final two enumerations are still in progress. The longer claims below are targets until checked.
+**Scope.** The computations give exact minima through 194 and a truncated minimum at 195. The full-count distinction between fifteen and sixteen at 195 is still open here.
 
 | $n$ | 186 | 187 | 188 | 189 | 190 | 191 | 192 | 193 | 194 | 195 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

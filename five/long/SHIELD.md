@@ -1,6 +1,6 @@
 # Distinguishing fifteen hits from sixteen at width 195
 
-**Work in progress.** The following is a finite reduction. The direct example gives $A(195;5)\le16$. The [truncated search](WEIGHTED.md#5-optional-fourth-search) supplies the lower bound of fifteen once completed. The extra computation here would exclude fifteen for the full count. The [packing argument](PACKING.md) is independent of this extra check.
+**Work in progress.** The following is a finite reduction. The direct example gives $A(195;5)\le16$. The [truncated search](WEIGHTED.md#5-optional-fourth-search) gives the lower bound of fifteen. The extra computation here would exclude fifteen for the full count. The [packing argument](PACKING.md) is independent of this extra check.
 
 Use sites $0,\ldots,194$. A hit is a monochromatic arithmetic progression with five sites, counted once with positive step. Let $T$ count just those of step at most 45 in the given word. The full count at length 195 includes steps 46, 47 and 48.
 

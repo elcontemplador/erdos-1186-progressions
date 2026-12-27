@@ -4,7 +4,7 @@
 
 In a binary word, $T$ counts monochromatic progressions of length five with positive step at most 45. Let $B$ count those at step 44. We use both parity counts $q,r$ and the mixed count $M$ from [FINITE §2](FINITE.md#2-reduction-by-parity). The fixed parity is the one enumerated first. At width 192 each parity has 96 sites.
 
-The targets of [weighted.py](weighted.py) are
+The three main searches of [weighted.py](weighted.py) give the following bounds
 
 * at 192, $2T+B\ge30$,
 * at 193, $T\ge13$ and at least fourteen monochromatic progressions when **all** steps count,
@@ -68,4 +68,4 @@ The flag `need` means no step-22 hit has occurred yet, including in the prefix. 
 
 [weighted.py](weighted.py) with `--extended` runs all four rows. After rechecking the costs, identify 192-site roots under reflection and colour exchange. [frontier.py](frontier.py) restores both directions when distinct and extends at the right up to three times. If the current cost is $t$, appending bit $b$ adds precisely the steps $h\in[1,45]$ for which the old bits at distances $h,2h,3h,4h$ before the new bit are all $b$. Drop the extension if the new cost exceeds fourteen. Each retained word has a unique prefix and is checked afresh.
 
-At width 194 test every survivor with the full count and require at least fifteen. At width 195 require no survivors, giving $T\ge15$. These are separate targets. [The direct loop](witness.py) checks examples of full count fifteen and sixteen respectively. Appending a zero to `SHORT_STEPS` also gives a word of length 195 with exactly fifteen hits up to step 45. It has nineteen hits in total. Thus the truncated minimum at 195 would be sharp under the stated test, while the full minimum would lie between fifteen and sixteen inclusive.
+At width 194 test every survivor with the full count and require at least fifteen. At width 195 require no survivors, giving $T\ge15$. These are separate targets. [The direct loop](witness.py) checks examples of full count fifteen and sixteen respectively. Appending a zero to `SHORT_STEPS` also gives a word of length 195 with exactly fifteen hits up to step 45. It has nineteen hits in total. The [four-row computation](COUNTS.md#additional-four-row-calculation) gives the truncated minimum of fifteen at 195. Counting all steps, the minimum lies between fifteen and sixteen inclusive.

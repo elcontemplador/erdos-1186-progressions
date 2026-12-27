@@ -178,3 +178,9 @@ tamaño suficientemente grande, el número de grupos supera 0,000055680
 veces el cuadrado de la longitud. El tamaño a partir del que vale esa
 garantía queda por determinar. Esta parte es posterior al dictamen
 externo sobre la desigualdad general.
+
+## Qué aporta la distancia 44
+
+Al ampliar la lista encontramos una regularidad. En 192 posiciones son inevitables doce grupos si sólo miramos los pasos hasta 45. Cuando hay exactamente doce, al menos seis de ellos tienen paso 44. El [resumen con ejemplos](five/long/RESUMEN.md) explica cómo usar esta información al contar grupos en filas mucho más largas.
+
+La nueva garantía es mayor que $n^2/9900$ para cualquier fila de al menos $10^{13}$ casillas. La [cota para el límite](five/long/PACKING.md) mejora en aproximadamente un 82 % nuestra garantía anterior para cinco términos. La [prueba del umbral](five/long/EFFECTIVE.md) permite dar una longitud concreta a partir de la cual sabemos que se cumple. Estas son comprobaciones internas. En 195 casillas seguimos distinguiendo entre dos valores posibles al contar todas las distancias, 15 y 16.
