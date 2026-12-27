@@ -201,6 +201,25 @@ integers $m_i$ with $\sum_i(m_i-1)x_i\le1$, since all choices of
 one copy per label are mutually competing. Whether this upper limit
 can always be used simultaneously is unresolved here.
 
+## 27 December 2026 · A single pair can change together
+
+The [pair argument](pairs/README.md) gives $K>3.00139$. The direct
+integer upper limit above need not pass the relaxed sufficient
+conditions on a whole rectangle. We therefore test several candidate
+weights from above and allow no increase when none works. A second
+pair type needs separate treatment. Dropping the linear branch of (3)
+in favour of the global bound $n/(1+x)^2$ gives estimates too loose
+for (7) in part of the domain. Keeping that branch where applicable
+resolves the issue.
+
+Two adversarial reviews checked the classification, mass budget,
+projection and integral. Both checked the proposed weights independently,
+including the case with no disjoint set. The [alternative checker](pairs/audit.py)
+uses different rational enclosures for the two-type argument and
+trisection. The reported coefficient uses the full rational base
+before rounding. This result still leaves the simultaneous optimality
+of all the integer weights above open.
+
 ## What remains
 
 Improving the coefficient further cannot remove the logarithmic loss in

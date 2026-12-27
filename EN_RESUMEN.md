@@ -114,6 +114,27 @@ el [cálculo exacto](weights/check.py) con un [segundo programa](weights/audit.p
 El dictamen público de 2,45 sigue cubriendo solo la primera prueba.
 La pregunta de Erdős continúa abierta.
 
+## Cuando se pueden cambiar dos piezas
+
+Ahora imagina piezas de 0,30, 0,45 y 0,80. Con una unidad libre
+podemos sustituir las dos primeras a la vez. Si cambiamos la tercera,
+las otras dos tienen que quedarse. Es la única pareja que cabe junta.
+La [nueva prueba](pairs/README.md) estudia por separado todas las
+sustituciones que pueden competir por esa unidad.
+
+Dividimos los tamaños de las dos primeras piezas en intervalos de una
+milésima. En cada rectángulo calculamos un reparto que sirve para
+**todos** los tamaños de ese rectángulo, incluidos los menos favorables.
+De los 162.050 rectángulos estudiados, 154.206 mejoran la estimación.
+La suma sube el coeficiente por encima de **3,00139**, alrededor de
+un **49 %** sobre la referencia de 2,013. Seguimos teniendo el mismo
+factor logarítmico en el denominador.
+
+Un [segundo programa](pairs/audit.py) vuelve a comprobar los pesos
+propuestos por el [primero](pairs/check.py) por otro camino. Esta
+comprobación es interna. El dictamen externo de 2,45 se refiere
+al método de los relojes.
+
 ## Una segunda cuenta, para cuatro números
 
 Ahora buscamos grupos como 2, 5, 8 y 11. Para una lista muy larga, la

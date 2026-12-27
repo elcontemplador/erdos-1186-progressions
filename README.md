@@ -2,7 +2,7 @@
 
 **elcontemplador · Erdős problem 1186 · Partial results · 27 December 2026**
 
-[Resumen en español](EN_RESUMEN.md) · [Growing lengths](weights/README.md) · [Four terms](four/FOUR.md) · [Five terms](five/FIVE.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
+[Resumen en español](EN_RESUMEN.md) · [Growing lengths](pairs/README.md) · [Four terms](four/FOUR.md) · [Five terms](five/FIVE.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
 
 Colour $1,\ldots,n$ red or blue. Count each pair $a,d\ge1$ with $a+(k-1)d\le n$
 once if $a,a+d,\ldots,a+(k-1)d$ are all the same colour. Let $A(n;k)$ be
@@ -18,19 +18,18 @@ Uniformly as $J\to\infty$ we obtain
 
 $$
 \delta_k\ \ge\ (K-o(1))\frac{A(m;k)}
-{2(m-1)(m-k+1)\log J},\qquad K>2.961879.
+{2(m-1)(m-k+1)\log J},\qquad K>3.00139.
 $$
 
 [David Rosa's endpoint argument, Section 1](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/endpoints.md)
 already gives the factor $\zeta(2)$ from placing blocks uniformly for
 general $m,k$. This brings his [earlier coefficient](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md)
 from about $1.2238$ to about **$2.013$**. We use that placement gain.
-[Rounded prime weights](weights/README.md) raise the coefficient to
-**more than $2.961879$**, a gain of about **47%** over $2.013$. The
-[power inequality](weights/POWERS.md) permits separate exponents for
-each occurrence of a prime. The [replacement argument](weights/ROUND.md)
-uses the limited number of competing groups to round some weights up.
-This follow-up has been reviewed internally.
+The [new pair estimate](pairs/README.md) gives **$K>3.00139$**, a gain
+of about **49%** over $2.013$. It applies when exactly one pair of
+prime labels can be replaced simultaneously. It builds on the
+[power inequality](weights/POWERS.md) and the [single replacement
+argument](weights/ROUND.md). The follow-up has been reviewed internally.
 
 The coefficient is
 asymptotic, with natural logarithms and the same logarithmic loss as
@@ -38,16 +37,25 @@ before. A useful special case is $m=W_2(k)$ with $A(m;k)\ge1$.
 
 ## How to check it
 
-Read [the argument](weights/README.md) and [the integral calculation](weights/INTEGRALS.md).
-The first command requires only Python 3.10 or later. The second gives
-an optional independent check using python-flint 0.8.0.
+Read the [block placement and limiting argument](weights/README.md),
+the [rank lemma](rank/RANK.md), the [power inequality](weights/POWERS.md),
+the [first rounding rule](weights/ROUND.md), the [base integral](weights/INTEGRALS.md)
+and the [two-label improvement](pairs/README.md). The first command checks
+the entire numerical lower bound with Python 3.10 or later and its
+standard library. The second independently checks the new rule for the
+proposed weights. Add `--arb` to the second command to cross-check the
+combined estimate with python-flint 0.8.0.
 
 ```sh
-python -I -B weights/check.py
-python -I -B weights/audit.py --compare
+python -I -B pairs/check.py
+python -I -B pairs/audit.py
 ```
 
 ### Earlier intermediate bounds
+
+[Rounded prime weights](weights/README.md) give $K>2.961879$.
+The calculation can be run separately via `python -I -B weights/check.py`
+and `python -I -B weights/audit.py --compare` with python-flint.
 
 [The rank argument](rank/README.md) gives $K>2.866035$. It allows
 arbitrarily many prime labels and uses the [set polynomial lemma](rank/RANK.md).
@@ -157,7 +165,8 @@ bounds. They identified the earlier general result in Rosa's
 endpoint note. We corrected the attribution and the comparison here
 and clarified three inequalities in Section 3 of the proof.
 The review covers the earlier $2.45$ result. Its scope excludes
-`labels/`, both fixed-length investigations and `controls.py`.
+`labels/`, `rank/`, `weights/`, `pairs/`, both fixed-length investigations
+and `controls.py`.
 
 ## Authorship and review
 
