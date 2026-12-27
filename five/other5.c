@@ -1,5 +1,5 @@
 /* Conditional enumeration of the free parity of a two-colouring.
-   Each parity has at most 96 positions. All positions are zero-based. */
+   Each parity has up to 98 fixed, 98 free positions. All positions are zero-based. */
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -14,9 +14,9 @@ typedef struct {
 } Stage;
 typedef struct {
     int nf, nr, fixed, stop, goal, extra, cap, q;
-    Bits all, a, future[97][2], before[97][2];
-    word triples[97][2];
-    Stage st[97];
+    Bits all, a, future[98][2], before[98][2];
+    word triples[98][2];
+    Stage st[98];
     word *out, size, found, nodes, *stats;
 } Context;
 
@@ -55,8 +55,8 @@ static void stages(Context *c) {
 
 static void graph(Context *c) {
     int n = c->nr, m = c->nf;
-    Bits adj[96][2] = {{0}};
-    int rank[96];
+    Bits adj[98][2] = {{0}};
+    int rank[98];
     for (int k = 0; k < n; k++)
         rank[c->st[k].pos] = k;
     memset(c->triples, 0, sizeof(c->triples));
@@ -179,8 +179,8 @@ static void append(Context *c, Bits a, int n, int used) {
 
 API word other5(int n, int fixed, int goal, int cutoff, int cap, int extra, int initial,
                 word count, const word *seeds, word size, word *out, word *stats) {
-    if (n > 192 || n < 10 || fixed < 0 || fixed > 1 || goal < 0 || goal > 24 || cutoff < 1 ||
-        cutoff > 47 || cap < 0 || cap > 7 || extra < 0 || extra > 1 || initial < 1 ||
+    if (n > 195 || n < 10 || fixed < 0 || fixed > 1 || goal < 0 || goal > 24 || cutoff < 1 ||
+        cutoff > 48 || cap < 0 || cap > 7 || extra < 0 || extra > 1 || initial < 1 ||
         initial > (n + 1 - fixed) / 2)
         return UINT64_MAX;
     Context *c = calloc(1, sizeof(Context));
@@ -199,7 +199,7 @@ API word other5(int n, int fixed, int goal, int cutoff, int cap, int extra, int 
     stages(c);
     for (word i = 0; i < count; i++) {
         word high = seeds[2 * i + 1];
-        Bits a = ((Bits)(high & UINT64_C(0xffffffff)) << 64) | seeds[2 * i];
+        Bits a = ((Bits)(high & UINT64_C(0x3ffffffff)) << 64) | seeds[2 * i];
         if (a >> initial) {
             free(c);
             return UINT64_MAX;

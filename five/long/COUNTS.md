@@ -1,0 +1,46 @@
+# Reproduction record
+
+[Main guide](README.md) · [Short-window proof](FINITE.md) · [Long-window proof](WEIGHTED.md) · [Position and step weights](PACKING.md)
+
+A computation has three different parts. The exhaustive searches establish the local inputs. A short arithmetic check bounds the load on each possible progression and evaluates the resulting lower sum. Tests with known outputs are a way to look for implementation errors. Tests and digests alone do not prove exhaustiveness.
+
+## 1. Complete short-window searches
+
+We checked the two shorter exclusions for 187 and 188 with two generators. Limiting the internal cost to four gives 72,228,165 different fixed words on 93 sites after identifying colour complements, including both directions. The normalized lists and costs matched. The exclusion counts are in [FINITE §4](FINITE.md#4-completing-the-other-class).
+
+For five internal hits the central search visited 21,766,915,933,513 nodes. It produced 175,399,098 leaves and 350,798,065 oriented records. The two completions used different orders of the free sites and returned the same 2,624,604 words at length 188 with at most eleven hits through step 45. That total includes a budget test on the fixed parity as described in [FINITE §2](FINITE.md#2-reduction-by-parity). The counts by cost, orientation convention, full word digest and extensions are in [§6](FINITE.md#6-the-188-site-list-and-its-extensions).
+
+The central enumeration is sufficient for the five-hit input. A second generation from prefixes is an independent check. The normalized 93-site list for cap five has digest
+
+~~~text
+359249939c33a622e3d3db92ced84b671c2fac4f30f7fbb8cfb5bc066c0e01e2
+~~~
+
+This is SHA-256 on the 256 sorted bins concatenated in increasing order as in [replay.py](replay.py) and [long.c](long.c), with two little-endian 64-bit limbs per record. These digests are for comparing runs. The proof does not depend on collision resistance.
+
+## 2. At width 192
+
+The identifiers in the table are the numbers used with the option $\texttt{--part}$. In row 5 the three new fixed bits are included before starting the free-class count. In the other rows each fixed word gives two starts, one for each parity. Visit counts in the completion include the initial state. Output counts precede the filter $q\le r$. Row 8 is optional for the packing.
+
+| ID | Fixed words with placement | Completion visits | Outputs |
+|---:|---:|---:|---:|
+| 5 | 212,684,556 | 2,737,542,442,620 | 385,962 |
+| 6 | 705,291,336 | 538,547,236,612 | 653,329 |
+| 7 | pending | pending | pending |
+| 8 | pending | pending | pending |
+
+For the separate total-cost-thirteen control, row 5 had 18,428 outputs, and row 6 had none. In both rows we checked that tightening both inequalities in the total-cost-fourteen run gives exactly the smaller lists before filtering. The separate search can be omitted in a reproduction. Restoring both orientations gives **33,618 words** up to colour. Of these 134 have twelve hits and 33,484 have thirteen. We checked all 67,236 one-site extensions. Exactly 228 have truncated cost thirteen, each with seventeen hits in full, and none have fewer than thirteen. All 456 extensions of these 228 have truncated cost at least fourteen.
+
+### Additional four-row calculation
+
+Final joint counts pending.
+
+## 3. Checkers and controls
+
+The [control log](controls-log.txt) records the first two groups of commands in [the guide](README.md) with the witnesses and small checks first and the two packing computations last. The shared libraries were freshly compiled without BMI2-specific options, using Zig cc on 64-bit Windows. The short and sample comparisons include 489,201 fixed words, 525,024 completions, 21,379 leaves for the tilted tests at small sizes, and 64,140 fixed words in the full-length special-step samples. Zero-hit samples and positive samples are both included. Some tests deliberately increase a budget to obtain nonempty answers. The independent [direct implementation](direct.c) is for these comparisons.
+
+The two evaluations of the 84,707 plan rows use different lower sums. Their floors in units of $10^{-15}$ are 101173486604 and 101031571653. An independent internal check, using differences of placement counts and interval bounds at scale $10^{30}$, enclosed the credit of this particular plan between 101173486604744440114437670 and 101173486604744440114437671 at that scale. Both ends of that interval refer to the credit of the plan. Neither provides an upper bound on $\delta_5$.
+
+## 4. Scope
+
+We used separate enumeration and completion jobs with local checkpoints to share expensive fixed lists between budgets. The published programs integrate those steps and can start with empty storage. The long searches used optimized builds. We compared intermediate data, tested the integrated routines on selected batches and ran the controls with portable builds. The [full case at 195](SHIELD.md) has only partial search coverage. Its second branch is not an input to any bound here.
