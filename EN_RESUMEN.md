@@ -96,6 +96,24 @@ solo se usa para comprobar la cifra decimal. Esta ampliación ha pasado
 la revisión interna. El dictamen externo enlazado arriba sigue
 correspondiendo a la primera prueba, la de 2,45.
 
+## Cuándo podemos redondear hacia arriba
+
+Imagina que hay una unidad de espacio libre. En una lista hay tres
+piezas que ocupan 0,49, 0,60 y 0,71. Quitar dos piezas y sustituirlas
+por otras del mismo tamaño total exigiría más de una unidad libre.
+Así que una lista que compita con ella solo puede cambiar una pieza.
+Puede sustituirla por varias pequeñas que, juntas, ocupen lo mismo.
+
+Esa observación nos permite [aumentar algunos pesos](weights/ROUND.md)
+sin contar dos veces una progresión. Además, podemos [ajustar el peso
+de cada primo](weights/POWERS.md) según el grupo en el que aparece.
+
+La [nueva garantía](weights/README.md) supera **2,961879**, alrededor
+de un **47 %** por encima de los 2,013 de Rosa. Hemos contrastado
+el [cálculo exacto](weights/check.py) con un [segundo programa](weights/audit.py).
+El dictamen público de 2,45 sigue cubriendo solo la primera prueba.
+La pregunta de Erdős continúa abierta.
+
 ## Una segunda cuenta, para cuatro números
 
 Ahora buscamos grupos como 2, 5, 8 y 11. Para una lista muy larga, la

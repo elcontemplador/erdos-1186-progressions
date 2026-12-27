@@ -174,6 +174,33 @@ uses signed logarithmic sums, rounding both ways before applying their
 coefficients. The argument does not eliminate the logarithmic loss.
 This is a separate internal follow-up to the externally checked result.
 
+## 27 December 2026 · Independent exponents and integer rounding
+
+The [new argument](weights/README.md) reaches $K>2.961879$.
+A projection of the incidence vectors supplies a test subspace for the
+second derivative even when each occurrence of a prime gets its own
+exponent in $[1,2]$. In a separate step, the available mass outside a
+candidate edge rules out changing two of its labels when each pair sums
+to more than one. The affine dimension drops by one upon passing to
+the replacements. This permits an integer rounding on edges of any
+size. The mass floor remains fixed during the removal of the small
+neighbourhoods of integer relations. Combining these cutoffs into a
+single parameter can exclude all multi-label terms.
+
+The [arithmetic check](weights/check.py) uses a geometric series for
+the last moments. The [independent check](weights/audit.py) uses
+polynomial division and ball arithmetic. They agree on the twelve
+exact strip volumes and the interval calculation confirms each of
+the seventy-seven one-sided high-term estimates. The older peer
+verdict on the clock weights does not extend to this calculation.
+
+A natural strengthening would use integer weights even when two
+labels can change together. For example, on an edge of masses $x_i$
+one cannot exceed the reciprocal of the largest product of positive
+integers $m_i$ with $\sum_i(m_i-1)x_i\le1$, since all choices of
+one copy per label are mutually competing. Whether this upper limit
+can always be used simultaneously is unresolved here.
+
 ## What remains
 
 Improving the coefficient further cannot remove the logarithmic loss in

@@ -1,8 +1,8 @@
 # Monochromatic progressions in two colours
 
-**elcontemplador · Erdős problem 1186 · Partial results · 26 December 2026**
+**elcontemplador · Erdős problem 1186 · Partial results · 27 December 2026**
 
-[Resumen en español](EN_RESUMEN.md) · [Growing lengths](rank/README.md) · [Four terms](four/FOUR.md) · [Five terms](five/FIVE.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
+[Resumen en español](EN_RESUMEN.md) · [Growing lengths](weights/README.md) · [Four terms](four/FOUR.md) · [Five terms](five/FIVE.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
 
 Colour $1,\ldots,n$ red or blue. Count each pair $a,d\ge1$ with $a+(k-1)d\le n$
 once if $a,a+d,\ldots,a+(k-1)d$ are all the same colour. Let $A(n;k)$ be
@@ -18,19 +18,19 @@ Uniformly as $J\to\infty$ we obtain
 
 $$
 \delta_k\ \ge\ (K-o(1))\frac{A(m;k)}
-{2(m-1)(m-k+1)\log J},\qquad K>2.866035.
+{2(m-1)(m-k+1)\log J},\qquad K>2.961879.
 $$
 
 [David Rosa's endpoint argument, Section 1](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/endpoints.md)
 already gives the factor $\zeta(2)$ from placing blocks uniformly for
 general $m,k$. This brings his [earlier coefficient](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md)
 from about $1.2238$ to about **$2.013$**. We use that placement gain.
-[The rank argument](rank/README.md) increases this coefficient to
-**more than $2.866035$**, a gain of about **42%** over $2.013$. It
-allows any fixed number of small prime factors of a host step, then
-takes a limit. The [set polynomial lemma](rank/RANK.md) uses derivatives
-through order three and covers sets of different sizes. It needs no
-enumeration. This follow-up has been reviewed internally.
+[Rounded prime weights](weights/README.md) raise the coefficient to
+**more than $2.961879$**, a gain of about **47%** over $2.013$. The
+[power inequality](weights/POWERS.md) permits separate exponents for
+each occurrence of a prime. The [replacement argument](weights/ROUND.md)
+uses the limited number of competing groups to round some weights up.
+This follow-up has been reviewed internally.
 
 The coefficient is
 asymptotic, with natural logarithms and the same logarithmic loss as
@@ -38,11 +38,20 @@ before. A useful special case is $m=W_2(k)$ with $A(m;k)\ge1$.
 
 ## How to check it
 
-Read [RANK.md](rank/RANK.md) and its [application](rank/README.md).
-For the numerical constant run `python -I -B rank/rank_check.py` with
-Python 3.10 or later. It uses only rational arithmetic.
+Read [the argument](weights/README.md) and [the integral calculation](weights/INTEGRALS.md).
+The first command requires only Python 3.10 or later. The second gives
+an optional independent check using python-flint 0.8.0.
+
+```sh
+python -I -B weights/check.py
+python -I -B weights/audit.py --compare
+```
 
 ### Earlier intermediate bounds
+
+[The rank argument](rank/README.md) gives $K>2.866035$. It allows
+arbitrarily many prime labels and uses the [set polynomial lemma](rank/RANK.md).
+The numerical checker is `python -I -B rank/rank_check.py`.
 
 The [four-label method](labels/FOUR_LABELS.md) gives a coefficient
 above $2.72779$. A [shorter route through complementary pairs](labels/PAIRS.md)
