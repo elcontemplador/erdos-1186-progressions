@@ -18,6 +18,8 @@ The central enumeration is sufficient for the five-hit input. A second generatio
 
 This is SHA-256 on the 256 sorted bins concatenated in increasing order as in [replay.py](replay.py) and [long.c](long.c), with two little-endian 64-bit limbs per record. These digests are for comparing runs. The proof does not depend on collision resistance.
 
+The fixed generators also give a short check on counter size. A core of length thirteen has at most $2^{60}$ nodes at depth 73. A prefix of length fourteen has at most $2^{59}$. In each call [replay.py](replay.py) checks fewer than $2^{44}$ visits at depth 73. At most twenty more bits can be assigned, so each later count fits in 64 bits. In the 96-bit tilted searches the analogous cut is at 75, with a bound of $2^{43}$ and twenty-one bits left. The free-class routines reserve an unused final record when returning a list. A filled buffer triggers a rerun with more room. A counter which wrapped despite filling the buffer would overwrite that final sentinel.
+
 ## 2. At width 192
 
 The identifiers in the table are the numbers used with the option $\texttt{--part}$. In row 5 the three new fixed bits are included before starting the free-class count. In the other rows each fixed word gives two starts, one for each parity. Visit counts in the completion include the initial state. Output counts precede the filter $q\le r$. Row 8 is optional for the packing.
@@ -37,9 +39,11 @@ Final joint counts pending.
 
 ## 3. Checkers and controls
 
-The [control log](controls-log.txt) records the first two groups of commands in [the guide](README.md) with the witnesses and small checks first and the two packing computations last. The shared libraries were freshly compiled without BMI2-specific options, using Zig cc on 64-bit Windows. The short and sample comparisons include 489,201 fixed words, 525,024 completions, 21,379 leaves for the tilted tests at small sizes, and 64,140 fixed words in the full-length special-step samples. Zero-hit samples and positive samples are both included. Some tests deliberately increase a budget to obtain nonempty answers. The independent [direct implementation](direct.c) is for these comparisons.
+The [control log](controls-log.txt) records the first two groups of commands in [the guide](README.md) with the witnesses and small checks first and the packing and effective threshold computations last. The shared libraries were freshly compiled with Zig cc for x86-64 Windows, including BMI2 and POPCNT. Earlier control runs also used the portable paths. The short and sample comparisons include 489,201 fixed words, 525,024 completions, 21,379 leaves for the tilted tests at small sizes, and 64,140 fixed words in the full-length special-step samples. Zero-hit samples and positive samples are both included. Some tests deliberately increase a budget to obtain nonempty answers. The independent [direct implementation](direct.c) is for these comparisons.
 
-The two evaluations of the 84,707 plan rows use different lower sums. Their floors in units of $10^{-15}$ are 101173486604 and 101031571653. An independent internal check, using differences of placement counts and interval bounds at scale $10^{30}$, enclosed the credit of this particular plan between 101173486604744440114437670 and 101173486604744440114437671 at that scale. Both ends of that interval refer to the credit of the plan. Neither provides an upper bound on $\delta_5$.
+The two evaluations of the 84,707 plan rows use different lower sums. Their floors in units of $10^{-15}$ are 101173486604 and 101031571653. An independent internal check, using differences of placement counts with rounding at scale $10^{50}$ and reporting at scale $10^{30}$, enclosed the credit of this particular plan between 101173486604744440114437670 and 101173486604744440114437671 at that scale. Both ends of that interval refer to the credit of the plan. Neither provides an upper bound on $\delta_5$.
+
+For the [effective threshold](EFFECTIVE.md), the computation has 155 constant position intervals and 13,001 periodic intervals. The lower main term rounded down at scale $10^{15}$ is 101137092683. The upper variation rounded up term by term at scale $10^8$ is 40664265692. A separate summation using the signed jumps with the final drop included gave the same integers.
 
 ## 4. Scope
 

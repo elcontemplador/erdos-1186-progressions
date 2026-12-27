@@ -70,6 +70,7 @@ checked 6 1 []
 checked 7 0 []
 checked 7 1 []
 orientations up to colour, through 13 hits 742 14 0
+Full counts at 193 for those extensions [(17, 14)]
 Direct sample comparisons passed. These are controls only.
 Explicit placements 640
 Both placements, visits through full cost 15 [((192, 13), 6), ((192, 14), 4), ((192, 15), 8), ((193, 14), 7), ((193, 15), 1), ((194, 15), 5)]
@@ -82,3 +83,7 @@ Finite lower sum in units of 10^-15 101031571653
 Batched incidences 597465
 Direct periodic counts 2068
 Touching positions accepted. Overlaps, bonuses at full weight, overload by one unit and malformed rows rejected.
+Maximum discrepancy at 210 scale 318 intervals 13156
+Lower main term at scale 10^15 101137092683
+Upper variation at scale 10^8 40664265692
+Lower bound n^2/9900 for n >= 10000000000000 assuming the local inequalities

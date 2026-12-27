@@ -11,7 +11,7 @@ $$
 $$
  \delta_5\ge\frac{101173486604}{10^{15}}>\frac1{9900}.
 $$
-The second verifier independently obtains $101031571653/10^{15}$, also above $1/9900$, from a finite lower sum. Neither bound specifies a threshold for $n$. The problem of determining the order as the number of terms grows remains open.
+The second verifier independently obtains $101031571653/10^{15}$, also above $1/9900$, from a finite lower sum. A separate [finite estimate](EFFECTIVE.md) gives $A(n;5)>n^2/9900$ for every $n\ge10^{13}$. The problem of determining the order as the number of terms grows remains open.
 
 The chain decomposition and periodic method build on [David Rosa's residue packing](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/residue_packing.md) and [our 186-site calculation](../FIVE.md). Here a position-dependent rule can also vary the starts of different windows on the same chain. The credit for a monochromatic progression can depend on its internal step.
 

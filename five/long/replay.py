@@ -83,6 +83,9 @@ def generate(dll, local, central, head, k):
             count = dll.middle(93, 13, 22, k, head, local.raw, cap, stat)
         else:
             count = dll.first93(93, k, 14, head, local.raw, cap, stat)
+        # From a single core of length 13 or 14, depth 73 has at
+        # most 2**60 nodes. Beyond it at most 20 bits remain to assign.
+        require(sum(stat[8 * 73 : 8 * 74]) < 1 << 44, "fixed visit limit")
         require(count == sum(stat[8 * 93 :]) and count <= 50000000, "fixed leaves")
         if count <= cap:
             return local.raw, count, sum(stat)

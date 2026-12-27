@@ -175,6 +175,10 @@ def extensions(words):
             u = w + bytes([48 + i])
             require(len(profile(u)) >= 14, ("194", u))
     print("orientations up to colour, through 13 hits", len(words), len(reached), 0)
+    print(
+        "Full counts at 193 for those extensions",
+        sorted(Counter(len(hits(s)) for s in reached).items()),
+    )
 
 
 def analyze(groups, extended=False, full=False):

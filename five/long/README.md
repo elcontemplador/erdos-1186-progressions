@@ -20,7 +20,7 @@ $$
   \delta_5=\liminf_{n\to\infty}\frac{A(n;5)}{n^2}
   \ \ge\ \frac{101173486604}{10^{15}}\ >\ \frac1{9900}.
 $$
-We use the normalization by $n^2$ throughout. This is a fixed-length lower bound. The order as the number of terms grows remains open. The [external review](https://erdosproblemaday.com/submission/vq86mr) of a different bound in this repository concerned growing lengths only.
+A [finite version](EFFECTIVE.md) gives $A(n;5)>n^2/9900$ for every integer $n\ge10^{13}$. We use the normalization by $n^2$ throughout. This is a fixed-length lower bound. The order as the number of terms grows remains open. The [external review](https://erdosproblemaday.com/submission/vq86mr) of a different bound in this repository concerned growing lengths only.
 
 ## Reading order
 
@@ -40,9 +40,10 @@ python3 -B -S witness.py
 python3 -B -S packing.py
 python3 -B -S audit_pack.py
 python3 -B -S controls_pack.py
+python3 -B -S effective.py
 ~~~
 
-The witness check lists each progression in one example per width. The two packers read the same plan. At scale $10^{15}$ expect the respective lower integers 101173486604 and 101031571653. The latter uses a finite lower sum. The controls include purposely overloaded inputs. None of these commands enumerates all colourings.
+The witness check lists each progression in one example per width. The two packers read the same plan. At scale $10^{15}$ expect the respective lower integers 101173486604 and 101031571653. The latter uses a finite lower sum. The controls include purposely overloaded inputs. The finite estimate uses 13,156 intervals and checks both its main term and error using integers. None of these commands enumerates all colourings.
 
 ## Build and test
 
