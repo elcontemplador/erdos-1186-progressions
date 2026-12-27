@@ -131,9 +131,13 @@ un **49 %** sobre la referencia de 2,013. Seguimos teniendo el mismo
 factor logarítmico en el denominador.
 
 Un [segundo programa](pairs/audit.py) vuelve a comprobar los pesos
-propuestos por el [primero](pairs/check.py) por otro camino. Esta
-comprobación es interna. El dictamen externo de 2,45 se refiere
-al método de los relojes.
+propuestos por el [primero](pairs/check.py) por otro camino.
+El 27 de diciembre [Erdős Problem a Day](https://erdosproblemaday.com/submission/vq86mr)
+calificó esta ampliación como **PARTIAL**. Su revisor de IA comprobó
+tres lemas, ejecutó ambos programas y repitió dos cálculos. Queda por
+revisar en detalle la división en casos y la integral de partida.
+La [guía del programa](pairs/MAP.md) enlaza cada desigualdad con su
+comprobación. El resultado previo de 2,45 mantiene el dictamen **VERIFIED**.
 
 ## Una segunda cuenta, para cuatro números
 

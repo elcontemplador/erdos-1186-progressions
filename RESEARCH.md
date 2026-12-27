@@ -220,6 +220,14 @@ trisection. The reported coefficient uses the full rational base
 before rounding. This result still leaves the simultaneous optimality
 of all the integer weights above open.
 
+## Review of the pair bound, 27 December 2026
+
+[Erdős Problem a Day](https://erdosproblemaday.com/submission/vq86mr)
+recorded a partial check of 0175383. We added a [line guide](pairs/MAP.md)
+to the reservations, prices, interval bounds and integral calculations.
+The proof and both programs are unchanged. The review leaves the case
+analysis, the base integral and the order of limits open for further reading.
+
 ## What remains
 
 Improving the coefficient further cannot remove the logarithmic loss in

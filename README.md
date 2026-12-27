@@ -29,7 +29,8 @@ The [new pair estimate](pairs/README.md) gives **$K>3.00139$**, a gain
 of about **49%** over $2.013$. It applies when exactly one pair of
 prime labels can be replaced simultaneously. It builds on the
 [power inequality](weights/POWERS.md) and the [single replacement
-argument](weights/ROUND.md). The follow-up has been reviewed internally.
+argument](weights/ROUND.md). The [follow-up received a partial review](#scope-of-the-external-review).
+See the [guide to the numerical checks](pairs/MAP.md).
 
 The coefficient is
 asymptotic, with natural logarithms and the same logarithmic loss as
@@ -167,6 +168,13 @@ and clarified three inequalities in Section 3 of the proof.
 The review covers the earlier $2.45$ result. Its scope excludes
 `labels/`, `rank/`, `weights/`, `pairs/`, both fixed-length investigations
 and `controls.py`.
+
+On 27 December 2026 [the follow-up, vq86mr](https://erdosproblemaday.com/submission/vq86mr)
+received **PARTIAL**. The AI reviewer checked the rank, power and
+rounding lemmas, reran both programs and independently estimated two
+numbers. The two-label case analysis and base integral still need a full
+reading. This verdict leaves $K>3.00139$ partially checked. Both
+fixed-length investigations are outside its scope.
 
 ## Authorship and review
 
