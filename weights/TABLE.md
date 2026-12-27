@@ -4,6 +4,8 @@
 
 All 89 entries include the factorials and other prefactors in §§3–4 of the definitions. They precede multiplication by $\zeta(2)e^{-\gamma}$. Entries are rounded to the nearest 13 significant figures. An empty field means the term is absent. Use the unrounded integrals for totals.
 
+One normalization check concerns $k=2$. With no middle coordinates the strip contributes $\int_1^2(2-T)\,dT/T=2\log 2-1$. Summing **all** middle counts supplies the factor $T$ on this strip, so the entry in the table is $L_2=\int_1^2(2-T)\,dT=1/2$.
+
 ## Checksums
 
 | Quantity | Value rounded to 16 decimal places |

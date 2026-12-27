@@ -31,9 +31,9 @@ $$
  \{j/h:0\le j\le11,\ 1\le h\le7\}.
 $$
 Here is a degree argument that also handles coincidences of knots. Before substituting $s=k-2-t$, represent the density as a sum of coefficients polynomial in $t$ times $(s-i-jt)_+^r$ with $0\le i\le k,\ 0\le j\le\ell$. For $r=0$ use the positive half-line indicator. Start with one unit interval, the difference of two indicators. Adding a side of length $d=1$ or $d=t$ convolves each term against $(A+Bz)\mathbf1_{[0,d]}(z)$. Write $y=s-i-jt$. The term from the whole positive half-line is
-$
+$$
  U(y,A)=\frac{A y_+^{r+1}}{r+1}+\frac{B y_+^{r+2}}{(r+1)(r+2)}.
-$
+$$
 Subtract $U(y-d,A+Bd)$. Thus the representation persists without ordering any knots. Total degree rises by at most one for a unit side, or two for a weighted side. This argument only locates the polynomial pieces. The program evaluates them by the positive recurrence above.
 
 At any recursive call the residual sum has the form $s=i-ht$ with integer $i\le11$ and $1\le h\le7-a-b$. Equality to zero or to $k+(a+b)t$ at positive $t$ would give a cut in the displayed set. The program checks strict separation.
