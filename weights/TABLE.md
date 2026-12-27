@@ -8,6 +8,8 @@ One normalization check concerns $k=2$. With no middle coordinates the strip con
 
 ## Checksums
 
+Both coefficient totals below use the lower bound $R_*$ at $M=2048$ from [the calculation](quadrature.py). Using the full series for $R$ would give a base coefficient of about $2.961879135008$.
+
 | Quantity | Value rounded to 16 decimal places |
 |---|---:|
 | $\sum_{k=2}^{13} L_k$ | 0.8981349390781853 |

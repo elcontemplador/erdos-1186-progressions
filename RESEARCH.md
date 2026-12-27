@@ -225,7 +225,7 @@ of all the integer weights above open.
 [Erdős Problem a Day](https://erdosproblemaday.com/submission/vq86mr)
 recorded a partial check of 0175383. We added a [line guide](pairs/MAP.md)
 to the reservations, prices, interval bounds and integral calculations.
-The proof and both programs are unchanged. The review leaves the case
+The proof and both programs are unchanged. The first reading left the case
 analysis, the base integral and the order of limits open for further reading.
 
 ## What remains
@@ -240,3 +240,7 @@ finite checks settles the order as $k$ grows.
 ## Checking the base term by quadrature
 
 The [reference values](weights/TABLE.md) give all 12 strip and 77 high integrals. A [box-slice recurrence](weights/QUADRATURE.md) evaluates each high density with positive coefficients. Quadrature on the resulting intervals with a polynomial error bound confirms the base coefficient separately from the moment expansion. The grid for the two-label increment is unchanged.
+
+## Completed external AI review on 27 December 2026
+
+The second reading covered the two-label cases, the order of limits and the integral formulas. The reviewer then rebuilt the two densities by convolution with exact rational coefficients, split at the break points and integrated in closed form. The 89 values match [the submitted table](https://github.com/elcontemplador/erdos-1186-progressions/blob/b3b7e42327fed89e5e40e982dd116498dae149a6/weights/TABLE.md) at the displayed precision. With $R_*$ at $M=2048$ the base coefficient is $2.9618791349332226$ to sixteen decimal places. The [updated verdict](https://erdosproblemaday.com/submission/vq86mr) is **VERIFIED** for $K>3.00139$. The fixed-length bounds were outside this review.

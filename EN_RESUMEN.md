@@ -133,11 +133,13 @@ factor logarítmico en el denominador.
 Un [segundo programa](pairs/audit.py) vuelve a comprobar los pesos
 propuestos por el [primero](pairs/check.py) por otro camino.
 El 27 de diciembre [Erdős Problem a Day](https://erdosproblemaday.com/submission/vq86mr)
-calificó esta ampliación como **PARTIAL**. Su revisor de IA comprobó
-tres lemas, ejecutó ambos programas y repitió dos cálculos. Queda por
-revisar en detalle la división en casos y la integral de partida.
-La [guía del programa](pairs/MAP.md) enlaza cada desigualdad con su
-comprobación. El resultado previo de 2,45 mantiene el dictamen **VERIFIED**.
+cambió el dictamen de **PARTIAL** a **VERIFIED** para la cota de 3,00139.
+Su revisor de IA leyó la demostración, ejecutó ambos programas y calculó
+por otro camino los 89 valores de la [tabla de partida](weights/TABLE.md).
+En los 89 coincidieron las 13 cifras significativas que publicamos.
+La [guía](pairs/MAP.md) enlaza cada desigualdad con su comprobación.
+El problema general sigue abierto. Las pruebas para cuatro y cinco términos
+quedan fuera de este dictamen.
 
 ## Una segunda cuenta, para cuatro números
 
