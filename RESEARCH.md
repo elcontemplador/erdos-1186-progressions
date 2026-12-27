@@ -236,3 +236,7 @@ of hits inside a host, such as which steps must occur simultaneously,
 instead of a single unweighted lower bound. Another is to study fixed
 lengths by keeping correlations between overlapping chains. None of the
 finite checks settles the order as $k$ grows.
+
+## Checking the base term by quadrature
+
+The [reference values](weights/TABLE.md) give all 12 strip and 77 high integrals. A [box-slice recurrence](weights/QUADRATURE.md) evaluates each high density with positive coefficients. Quadrature on the resulting intervals with a polynomial error bound confirms the base coefficient separately from the moment expansion. The grid for the two-label increment is unchanged.

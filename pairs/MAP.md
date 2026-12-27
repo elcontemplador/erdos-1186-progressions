@@ -31,3 +31,5 @@ Any inconclusive box is trisected. Hitting the depth limit fails the run. The la
 [Lines 210–237](audit.py#L210-L237) recompute the midpoint and four corners for each positive weight. For the [base integral](../weights/INTEGRALS.md), §§1, 3 and 4 correspond to [rounded, strip, moment and high](../weights/check.py#L12-L61). [Lines 240–250](audit.py#L240-L250) with `--arb` use [alternative formulas](../weights/audit.py#L19-L73). The [primary certificate](check.py#L117-L127) uses rational arithmetic throughout.
 
 The [order of limits](../weights/README.md#mean-and-convergence) uses the [same block placement](../rank/README.md#constants-and-order-of-limits), with the mesh fixed and the extra cuts of §6.
+
+For the base sum, see [all 89 terms](../weights/TABLE.md), [CSV](../weights/terms.csv) and [a positive quadrature](../weights/QUADRATURE.md) with an error bound.
