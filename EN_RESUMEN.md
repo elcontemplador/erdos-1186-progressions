@@ -138,6 +138,19 @@ Su revisor de IA leyó la demostración, ejecutó ambos programas y calculó
 por otro camino los 89 valores de la [tabla de partida](weights/TABLE.md).
 En los 89 coincidieron las 13 cifras significativas que publicamos.
 La [guía](pairs/MAP.md) enlaza cada desigualdad con su comprobación.
+
+## Cuándo podemos ajustar más los pesos
+
+El margen para dar más peso a un primo depende de los otros primos
+que lo acompañan. Hemos encontrado una [regla](weights/RANGE.md) para
+ampliar ese margen sin que la suma de las partes supere una unidad.
+Incluso podemos [quitar el límite al exponente](weights/TWO.md) cuando
+los grupos solo tienen dos tamaños distintos.
+
+Al usar la regla en [la fórmula general](weights/FLEXIBLE.md), la
+garantía pasa de más de 3,00139 a más de **3,0022**. Dos cálculos con
+fracciones han coincidido en el incremento. La mejora es pequeña.
+El dictamen público de 3,00139 es anterior a esta ampliación.
 El problema general sigue abierto. Las pruebas para cuatro y cinco términos
 quedan fuera de este dictamen.
 

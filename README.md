@@ -1,8 +1,8 @@
 # Monochromatic progressions in two colours
 
-**elcontemplador · Erdős problem 1186 · Partial results · 27 December 2026**
+**elcontemplador · Erdős problem 1186 · Partial results · 29 December 2026**
 
-[Resumen en español](EN_RESUMEN.md) · [Growing lengths](pairs/README.md) · [Four terms](four/FOUR.md) · [Five terms](five/long/README.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
+[Resumen en español](EN_RESUMEN.md) · [Growing lengths](weights/FLEXIBLE.md) · [Four terms](four/FOUR.md) · [Five terms](five/long/README.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
 
 Colour $1,\ldots,n$ red or blue. Count each pair $a,d\ge1$ with $a+(k-1)d\le n$
 once if $a,a+d,\ldots,a+(k-1)d$ are all the same colour. Let $A(n;k)$ be
@@ -18,19 +18,21 @@ Uniformly as $J\to\infty$ we obtain
 
 $$
 \delta_k\ \ge\ (K-o(1))\frac{A(m;k)}
-{2(m-1)(m-k+1)\log J},\qquad K>3.00139.
+{2(m-1)(m-k+1)\log J},\qquad K>3.0022.
 $$
 
 [David Rosa's endpoint argument, Section 1](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/endpoints.md)
 already gives the factor $\zeta(2)$ from placing blocks uniformly for
 general $m,k$. This brings his [earlier coefficient](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/windows.md)
 from about $1.2238$ to about **$2.013$**. We use that placement gain.
-The [new pair estimate](pairs/README.md) gives **$K>3.00139$**, a gain
+The [pair estimate](pairs/README.md) gives **$K>3.00139$**, a gain
 of about **49%** over $2.013$. It applies when exactly one pair of
 prime labels can be replaced simultaneously. It builds on the
 [power inequality](weights/POWERS.md) and the [single replacement
-argument](weights/ROUND.md). The [external AI review](#scope-of-the-external-review) now covers the full bound.
+argument](weights/ROUND.md). The [external AI review](#scope-of-the-external-review) covers that $3.00139$ bound.
 See the [guide to the numerical checks](pairs/MAP.md).
+
+Allowing the exponents to vary in [intervals depending on the prime masses](weights/FLEXIBLE.md) gives the small further increase to $K>3.0022$. This uses [a more general incidence inequality](weights/RANGE.md). For related results see [overlap bounds](weights/OVERLAP.md) and [unrestricted exponents for two sizes or three consecutive sizes](weights/TWO.md). These additions have only been reviewed internally.
 
 The coefficient is
 asymptotic, with natural logarithms and the same logarithmic loss as
@@ -41,14 +43,11 @@ before. A useful special case is $m=W_2(k)$ with $A(m;k)\ge1$.
 Read the [block placement and limiting argument](weights/README.md),
 the [rank lemma](rank/RANK.md), the [power inequality](weights/POWERS.md),
 the [first rounding rule](weights/ROUND.md), the [base integral](weights/INTEGRALS.md)
-and the [two-label improvement](pairs/README.md). The first command checks
-the entire numerical lower bound with Python 3.10 or later and its
-standard library. The second independently checks the new rule for the
-proposed weights. Add `--arb` to the second command to cross-check the
-combined estimate with python-flint 0.8.0.
+and the [two-label improvement](pairs/README.md). Finish with the [extension of the incidence inequality](weights/RANGE.md) and [the new integral](weights/FLEXIBLE.md). The first command checks the entire numerical lower bound with Python 3.10 or later and its standard library. The next two check the increment and the earlier pair weights separately. Add `--arb` to the last command to cross-check the earlier estimate with python-flint 0.8.0.
 
 ```sh
-python -I -B pairs/check.py
+python -I -B weights/flexible.py --base
+python -I -B weights/audit_flexible.py
 python -I -B pairs/audit.py
 ```
 
