@@ -1,5 +1,7 @@
 # The exact minimum at 195 sites
 
+The [next calculation](SIXTEEN.md) gives the full minimum of 17 on 196 sites.
+
 **Research draft · elcontemplador · 29 December 2026**
 
 [Main independent check](../verify/README.md) · [Rosa’s windows from 178 to 185](EARLY.md) · [Earlier calculation to 195](../long/SHIELD.md) · [Resumen en español](RESUMEN.md)

@@ -282,3 +282,7 @@ The two branches of [the first check](five/long/SHIELD.md) are complete. A [seco
 ## 29 December 2026 · Short windows and the starting length
 
 We [recomputed David Rosa's minima](five/extra/EARLY.md) for lengths 178 through 185 using a separate parity search. Both the counts through step 44 and the unrestricted minima are $1,2,3,4,4,5,5,6$. His colouring at 180 with only three progressions sets a hard limit on improving the starting length for the denominator 9900. At this denominator a range starting at 181 is the earliest possible. The computation gives no claim of priority for the small minima.
+
+## 29 December 2026 · A second exact minimum
+
+The [calculation for 196](five/extra/SIXTEEN.md) separates words with a cheap 192-site window from the case where every hit must lie in the central 188 sites. Both branches are complete. The second branch gave no successful lift of any of the 671,087 interiors. All 342 words of truncated cost at most 16 have 20 hits over all steps. An example attains 17, giving the minimum $A(196;5)=17$. We also get at least 17 hits through step 45 on 197 sites. The alternate readback checks the initial three levels of the fixed tree in every batch. The full generation is still needed for exhaustiveness.
