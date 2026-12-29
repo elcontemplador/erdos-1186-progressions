@@ -188,14 +188,16 @@ Al usar muchas listas de 186 dentro de una lista más larga, el mismo
 grupo puede aparecer varias veces. [La prueba](five/FIVE.md) explica
 cómo repartir el peso de cada copia sin contar de más. Para todo
 tamaño suficientemente grande, el número de grupos supera 0,000055680
-veces el cuadrado de la longitud. El tamaño a partir del que vale esa
-garantía queda por determinar. Esta parte es posterior al dictamen
+veces el cuadrado de la longitud. El apartado siguiente recoge los umbrales
+que se han obtenido después. Esta parte es posterior al dictamen
 externo sobre la desigualdad general.
 
 ## Qué aporta la distancia 44
 
 Al ampliar la lista encontramos una regularidad. En 192 posiciones son inevitables doce grupos si sólo miramos los pasos hasta 45. Cuando hay exactamente doce, al menos seis de ellos tienen paso 44. El [resumen con ejemplos](five/long/RESUMEN.md) explica cómo usar esta información al contar grupos en filas mucho más largas.
 
-Para cualquier fila de al menos 10.000 casillas la cuenta supera $n^2/9900$. La [primera prueba](five/long/EFFECTIVE.md) pedía diez billones de casillas. El [nuevo argumento](five/threshold/RESUMEN.md) conserva lo que se gana en cada fila corta y cubre intervalos de longitudes de una vez. También mejora un poco la [cota para el límite](five/threshold/README.md#4-a-limiting-consequence), que ahora supera $1/9820$. En [195 casillas](five/extra/RESUMEN.md) el mínimo contando todas las distancias es exactamente 16 según las dos búsquedas completadas.
+La [primera prueba](five/long/EFFECTIVE.md) garantizaba más de $n^2/9900$ grupos a partir de diez billones de casillas. Una [mejora posterior](five/threshold/RESUMEN.md) redujo la longitud necesaria a 10.000. La [nueva demostración](five/sharp/RESUMEN.md) llega hasta **181**, la primera longitud posible. En 180 casillas existe una fila con sólo tres grupos. Desde 10.000 casillas la cuenta ya supera $n^2/8600$.
 
-El [dictamen sobre cinco términos](https://erdosproblemaday.com/submission/w7rsnd) fue **parcial**. El revisor comprobó el reparto de pesos, el umbral y los ejemplos. Quedaba por comprobar la cobertura de las búsquedas. El [segundo cálculo](five/verify/RESUMEN.md) permite contar en segundos todas las filas guardadas y repetir desde cero la parte más costosa por lotes.
+En [195, 196 y 197 casillas](five/extra/RESUMEN.md) los mínimos son exactamente 16, 17 y 18. En 198 quedan dos posibilidades, 18 o 19. Se pueden contar los grupos de los [ejemplos](five/extra/examples.py) en un instante. La parte costosa de la prueba es descartar todas las filas que los mejorarían. Para cinco términos, la nueva cota del límite inferior supera $1/8263$. Sigue pendiente la cuestión de Erdős al aumentar el número de términos.
+
+El [dictamen sobre cinco términos](https://erdosproblemaday.com/submission/w7rsnd) fue **parcial**. El revisor comprobó el reparto de pesos, el umbral y los ejemplos. Quedaba por comprobar la cobertura de las búsquedas. El [segundo cálculo](five/verify/RESUMEN.md) permite contar en segundos todas las filas guardadas y repetir desde cero la parte más costosa por lotes. Las ampliaciones posteriores se han revisado internamente con IA y quedan fuera de ese dictamen.

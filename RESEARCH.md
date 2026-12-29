@@ -286,3 +286,15 @@ We [recomputed David Rosa's minima](five/extra/EARLY.md) for lengths 178 through
 ## 29 December 2026 · A second exact minimum
 
 The [calculation for 196](five/extra/SIXTEEN.md) separates words with a cheap 192-site window from the case where every hit must lie in the central 188 sites. Both branches are complete. The second branch gave no successful lift of any of the 671,087 interiors. All 342 words of truncated cost at most 16 have 20 hits over all steps. An example attains 17, giving the minimum $A(196;5)=17$. We also get at least 17 hits through step 45 on 197 sites. The alternate readback checks the initial three levels of the fixed tree in every batch. The full generation is still needed for exhaustiveness.
+
+## 29 December 2026 · Through 17 and a uniform bound
+
+At 196 sites a cheap 192-site window alone did not suffice to classify the next layer. We instead split according to whether a hit of the cheaper parity reaches the border. The [two budgets](five/extra/SEVENTEEN.md) in the shorter end case are 16 for total cost and 15 for twice the fixed cost plus the mixed cost. The previous classification at 196 is also recovered. The 42,290 readings at cost up to 17 leave just 228 readings at width 197. All 228 have 21 hits over all steps. An example attains 18. It cannot reach 198 sites with the same total. Nor can any colouring minimizing the total on a 196-site subinterval. This leaves 18 and 19 possible at 198.
+
+The [concentration test](five/extra/HORIZON.md) uses forced colours to exclude fixed words which avoid the first and last 38 sites at width 236. It upgrades a lower bound of 18 at width 198 to 19 at 236, then to 20 at 312. The archived pivot checks assume that all relevant fixed words were generated.
+
+[The new estimate](five/sharp/README.md) uses the position of a window as well as divisibility of steps. Independent programs check the rational loads, thresholds and rounding. The controls include two strides meeting only at step 46. The bound $A(n;5)>n^2/9900$ now holds from $n=181$, which is sharp for that denominator. Already without the concentration test we get $A(n;5)>n^2/8600$ from 10,000. With concentration the denominator reaches 8300 from $10^7$ and 8263 from $10^{13}$.
+
+A single linear error term loses too much across the many scales. At the final threshold we use the exact lower envelope for the sum of rough integers together with a separate discrepancy estimate at each scale. Using the first seven primes to compute the discrepancy brings the threshold down by another factor of ten. A separate internal reader computed the last two integer sums from the lists of jumps using an independent sieve. The reviews of the earlier submissions do not cover these extensions.
+
+An extra restriction uses only the through-15 list. [All 114 low-cost extensions](five/extra/PROFILE.md) of width 198 in that branch have exactly the same profile on their seven 192-site windows. Consecutive profiles cannot overlap with a shift of one site. This gives a necessary condition on every word of width at least 199 with at most 18 hits through step 45.

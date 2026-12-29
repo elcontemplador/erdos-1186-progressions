@@ -11,7 +11,7 @@ Nos preguntamos cuántas progresiones aparecerán **incluso si alguien elige los
 | Mínimo contando distancias de 1 a 45 | 8 | 9 | 10 | 10 | 11 | 11 | 12 | 13 | 14 | 15 |
 | Mínimo contando todas las distancias | 8 | 9 | 10 | 10 | 11 | 11 | 12 | 14 | 15 | 16 |
 
-**Hasta dónde hemos llegado.** Tenemos un mínimo exacto hasta la fila de 195 casillas. En ella hacen falta [16 progresiones](../extra/RESUMEN.md) al contar todas las distancias.
+La [clasificación posterior](../extra/RESUMEN.md) extiende la tabla hasta 197 casillas. Al contar todas las distancias, los mínimos en 195, 196 y 197 son 16, 17 y 18.
 
 En 193 casillas empieza a importar qué distancias contamos. Hay coloraciones con sólo 13 progresiones de paso hasta 45. Todas las que alcanzan ese mínimo tienen cuatro progresiones más al permitir las distancias largas. Otra elección de los colores consigue 14 en total. El mejor dibujo para una cuenta puede dejar de serlo al ampliar la pregunta.
 

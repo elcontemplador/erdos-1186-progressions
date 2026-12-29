@@ -2,7 +2,7 @@
 
 **elcontemplador · Erdős problem 1186 · Partial results · 29 December 2026**
 
-[Resumen en español](EN_RESUMEN.md) · [Growing lengths](weights/FLEXIBLE.md) · [Four terms](four/FOUR.md) · [Five terms](five/long/README.md) · [Second search](five/verify/README.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
+[Resumen en español](EN_RESUMEN.md) · [Growing lengths](weights/FLEXIBLE.md) · [Four terms](four/FOUR.md) · [Five terms](five/sharp/README.md) · [Short colourings](five/extra/README.md) · [Second search](five/verify/README.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
 
 Colour $1,\ldots,n$ red or blue. Count each pair $a,d\ge1$ with $a+(k-1)d\le n$
 once if $a,a+d,\ldots,a+(k-1)d$ are all the same colour. Let $A(n;k)$ be
@@ -157,15 +157,23 @@ internally. It was added after the external review below.
 
 ## A step-sensitive bound for five terms
 
-The [longer windows](five/long/README.md) and [new finite estimate](five/threshold/README.md) give
+The [new bounds and arithmetic checks](five/sharp/README.md) give
 $$
-  \delta_5\ge\frac{101880130491}{10^{15}}>\frac1{9820},
-  \qquad A(n;5)>\frac{n^2}{9900}\quad(n\ge10\,000).
+ \delta_5\ge \frac{121029993099}{10^{15}}>\frac1{8263}.
 $$
-We also obtain $A(n;5)>n^2/12\,500$ for $n\ge186$. Two arithmetic checks reproduce the thresholds.
-The exact minima for $n=187,\ldots,195$ are $9,10,10,11,11,12,14,15,16$. The [earlier computations](five/long/COUNTS.md) and the [additional search at 195](five/extra/README.md) give the lower bounds. The [first version](five/long/EFFECTIVE.md) gave the threshold $10^{13}$. The [second enumeration](five/verify/COUNTS.md) checks all eight local inputs used for this bound.
 
-In a window of 192 positions, let $T$ count the monochromatic five-term progressions with step up to 45. Let $B$ count those of step 44. The key [local inequality](five/long/WEIGHTED.md) is $2T+B\ge30$. We use both the position and the step in a [packing of overlapping windows](five/long/PACKING.md). The bound on $\delta_5$ is about 83% higher than our earlier displayed lower bound of 0.000055680. This comparison concerns guarantees for a fixed length.
+| Applies from | Strict guarantee on $A(n;5)$ |
+|---:|---|
+| 181 | $n^2/9900$ |
+| $10\,000$ | $n^2/8600$ |
+| $10^7$ | $n^2/8300$ |
+| $10^{13}$ | $n^2/8263$ |
+
+The starting length 181 for the first guarantee is optimal by [Rosa's example at 180](five/extra/EARLY.md). The [earlier bound](five/threshold/README.md) with denominator 9900 started at 10,000 and gave $\delta_5\ge101880130491/10^{15}$. The improvement in the displayed limiting coefficient is about 18.8%. The [first version](five/long/EFFECTIVE.md) required $10^{13}$ for the denominator 9900.
+
+The full minima at $n=186,\ldots,197$ are $8,9,10,10,11,11,12,14,15,16,17,18$. The [earlier computations](five/long/COUNTS.md), the [calculation at 195](five/extra/README.md), the [proof at 196](five/extra/SIXTEEN.md) and the [classification through cost 17](five/extra/SEVENTEEN.md) give the lower bounds. At 198 sites the minimum is 18 or 19. [Four examples](five/extra/examples.py) give all the upper bounds by restriction, including the earlier small cases down to length 177.
+
+In a window of 192 positions, let $T$ count the monochromatic five-term progressions with step up to 45. Let $B$ count those of step 44. The [inequality](five/long/WEIGHTED.md) $2T+B\ge30$ allows the [packing of overlapping windows](five/long/PACKING.md) to use one step differently from the others. The new calculation uses 35 rules. The first two thresholds do not require the [concentration test at 236](five/extra/HORIZON.md). The [second enumeration](five/verify/COUNTS.md) checks the original eight local inputs. It does not cover the enlarged set of hypotheses.
 
 ## Scope of the external review
 
@@ -194,7 +202,7 @@ finite threshold and counted the examples. The missing step was
 exhaustive verification of the short-window inequalities. A
 [second implementation](five/verify/README.md) addresses that step.
 This reproduction was made within our project and does not change
-the external verdict.
+the external verdict. The later exact minima from 195 to 197, concentration test and sharper thresholds are outside the scope of that review.
 
 ## Authorship and review
 
