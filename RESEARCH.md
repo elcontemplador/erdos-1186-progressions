@@ -278,3 +278,7 @@ The limiting coefficient also benefits from rounding to an integer after adding 
 ## 29 December 2026 · All step sizes at 195
 
 The two branches of [the first check](five/long/SHIELD.md) are complete. A [second check](five/extra/README.md) expands the length-192 search by allowing total and mixed costs up to fifteen and including fixed classes with seven hits and an internal step 22. We obtained 10,113,129 distinct stored records. After extension there are 456 colour-normalized words of length 195 with at most fifteen hits up to step 45. Every one has nineteen hits over all steps. An explicit example has sixteen, giving $A(195;5)=16$. The scripts distinguish checking the compressed records from repeating the search. No change to the hypotheses of the [earlier threshold proof](five/threshold/README.md) is needed.
+
+## 29 December 2026 · Short windows and the starting length
+
+We [recomputed David Rosa's minima](five/extra/EARLY.md) for lengths 178 through 185 using a separate parity search. Both the counts through step 44 and the unrestricted minima are $1,2,3,4,4,5,5,6$. His colouring at 180 with only three progressions sets a hard limit on improving the starting length for the denominator 9900. At this denominator a range starting at 181 is the earliest possible. The computation gives no claim of priority for the small minima.

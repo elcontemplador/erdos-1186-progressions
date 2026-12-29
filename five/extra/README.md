@@ -2,7 +2,7 @@
 
 **Research draft · elcontemplador · 29 December 2026**
 
-[Main independent check](../verify/README.md) · [Earlier calculation to 195](../long/SHIELD.md) · [Resumen en español](RESUMEN.md)
+[Main independent check](../verify/README.md) · [Rosa’s windows from 178 to 185](EARLY.md) · [Earlier calculation to 195](../long/SHIELD.md) · [Resumen en español](RESUMEN.md)
 
 This directory addresses additional finite questions. The earlier packing through width 194 can be checked in full without these files. The searches below share the new kernels in [verify](../verify/PROOF.md). They are computational arguments, with separate tests of individual steps and of the returned words.
 
