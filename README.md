@@ -32,7 +32,7 @@ prime labels can be replaced simultaneously. It builds on the
 argument](weights/ROUND.md). The [external AI review](#scope-of-the-external-review) covers that $3.00139$ bound.
 See the [guide to the numerical checks](pairs/MAP.md).
 
-Allowing the exponents to vary in [intervals depending on the prime masses](weights/FLEXIBLE.md) gives the small further increase to $K>3.0022$. This uses [a more general incidence inequality](weights/RANGE.md). For related results see [overlap bounds](weights/OVERLAP.md) and [unrestricted exponents for two sizes or three consecutive sizes](weights/TWO.md). These additions have only been reviewed internally.
+Allowing the exponents to vary in [intervals depending on the prime masses](weights/FLEXIBLE.md) gives the small further increase to $K>3.0022$. This uses [a more general incidence inequality](weights/RANGE.md). For related results see [overlap bounds](weights/OVERLAP.md) and [unrestricted exponents for two sizes or three consecutive sizes](weights/TWO.md). A [trace calculation](weights/SPARSE.md) permits arbitrarily many sizes when every restriction has sufficiently few edges. These additions have only been reviewed internally.
 
 The coefficient is
 asymptotic, with natural logarithms and the same logarithmic loss as
