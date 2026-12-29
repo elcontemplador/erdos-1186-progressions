@@ -2,7 +2,7 @@
 
 **elcontemplador · Erdős problem 1186 · Partial results · 29 December 2026**
 
-[Resumen en español](EN_RESUMEN.md) · [Growing lengths](weights/FLEXIBLE.md) · [Four terms](four/FOUR.md) · [Five terms](five/long/README.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
+[Resumen en español](EN_RESUMEN.md) · [Growing lengths](weights/FLEXIBLE.md) · [Four terms](four/FOUR.md) · [Five terms](five/long/README.md) · [Second search](five/verify/README.md) · [Research record](RESEARCH.md) · [Problem](https://erdosproblemaday.com/problem/1186)
 
 Colour $1,\ldots,n$ red or blue. Count each pair $a,d\ge1$ with $a+(k-1)d\le n$
 once if $a,a+d,\ldots,a+(k-1)d$ are all the same colour. Let $A(n;k)$ be
@@ -162,7 +162,7 @@ $$
   \delta_5\ge\frac{101173486604}{10^{15}}>\frac1{9900},
   \qquad A(n;5)>\frac{n^2}{9900}\quad(n\ge10^{13}).
 $$
-The exact minima for $n=187,\ldots,194$ are $9,10,10,11,11,12,14,15$. At 195 the minimum lies between 15 and 16 inclusive. Both lower bounds use [finite computations](five/long/COUNTS.md). The [explicit threshold](five/long/EFFECTIVE.md) requires an additional error estimate. These calculations have been reviewed internally and are outside the two external verdicts below.
+The exact minima for $n=187,\ldots,194$ are $9,10,10,11,11,12,14,15$. At 195 the minimum lies between 15 and 16 inclusive. Both lower bounds use [finite computations](five/long/COUNTS.md). The [explicit threshold](five/long/EFFECTIVE.md) requires an additional error estimate. The [second enumeration](five/verify/COUNTS.md) checks all eight local inputs used for this bound.
 
 In a window of 192 positions, let $T$ count the monochromatic five-term progressions with step up to 45. Let $B$ count those of step 44. The key [local inequality](five/long/WEIGHTED.md) is $2T+B\ge30$. We use both the position and the step in a [packing of overlapping windows](five/long/PACKING.md). The bound on $\delta_5$ is about 82% higher than our earlier displayed lower bound of 0.000055680. This comparison concerns guarantees for a fixed length.
 
@@ -186,6 +186,14 @@ and recomputed all 89 terms of the [base table](weights/TABLE.md)
 independently. All entries agreed to the 13 significant figures shown.
 Both fixed-length investigations are outside its scope. The open question
 about the order of growth remains.
+
+On 28 December 2026 [the five-term submission, w7rsnd](https://erdosproblemaday.com/submission/w7rsnd)
+received **PARTIAL**. The reviewer recomputed the packing and the
+finite threshold and counted the examples. The missing step was
+exhaustive verification of the short-window inequalities. A
+[second implementation](five/verify/README.md) addresses that step.
+This reproduction was made within our project and does not change
+the external verdict.
 
 ## Authorship and review
 

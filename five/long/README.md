@@ -2,7 +2,7 @@
 
 **elcontemplador · Computer-assisted research draft for [Erdős #1186](https://erdosproblemaday.com/problem/1186) · 27 December 2026**
 
-[Resumen en español](RESUMEN.md) · [Short windows](FINITE.md) · [A weighted inequality](WEIGHTED.md) · [Packing](PACKING.md) · [Run record](COUNTS.md)
+[Resumen en español](RESUMEN.md) · [Short windows](FINITE.md) · [A weighted inequality](WEIGHTED.md) · [Packing](PACKING.md) · [Run record](COUNTS.md) · [Second search](../verify/README.md)
 
 Count monochromatic five-term arithmetic progressions in a two-colouring of $1,\ldots,n$, once per start and **positive** step. Write $A(n;5)$ for the minimum. The corresponding truncated count uses only steps up to 45. The two minima already differ at 193.
 
@@ -20,7 +20,7 @@ $$
   \delta_5=\liminf_{n\to\infty}\frac{A(n;5)}{n^2}
   \ \ge\ \frac{101173486604}{10^{15}}\ >\ \frac1{9900}.
 $$
-A [finite version](EFFECTIVE.md) gives $A(n;5)>n^2/9900$ for every integer $n\ge10^{13}$. We use the normalization by $n^2$ throughout. This is a fixed-length lower bound. The order as the number of terms grows remains open. The [external review](https://erdosproblemaday.com/submission/vq86mr) of a different bound in this repository concerned growing lengths only.
+A [finite version](EFFECTIVE.md) gives $A(n;5)>n^2/9900$ for every integer $n\ge10^{13}$. We use the normalization by $n^2$ throughout. This is a fixed-length lower bound. The order as the number of terms grows remains open. The [review of the five-term bound](https://erdosproblemaday.com/submission/w7rsnd) checked the packing, threshold and examples, leaving the exhaustive searches unverified. Our [second implementation](../verify/README.md) covers the finite inputs used by the packing, including 186, without the original search programs.
 
 ## Reading order
 
