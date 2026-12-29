@@ -6,12 +6,12 @@
 
 Count monochromatic five-term arithmetic progressions in a two-colouring of $1,\ldots,n$, once per start and **positive** step. Write $A(n;5)$ for the minimum. The corresponding truncated count uses only steps up to 45. The two minima already differ at 193.
 
-**Scope.** The computations give exact minima through 194 and a truncated minimum at 195. The full-count distinction between fifteen and sixteen at 195 is still open here.
+**Scope.** The computations give exact minima through 194 and a truncated minimum at 195. The [additional classification](../extra/README.md) gives the full minimum at 195.
 
 | $n$ | 186 | 187 | 188 | 189 | 190 | 191 | 192 | 193 | 194 | 195 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Minimum through step 45 | 8 | 9 | 10 | 10 | 11 | 11 | 12 | 13 | 14 | 15 |
-| Minimum over all steps | 8 | 9 | 10 | 10 | 11 | 11 | 12 | 14 | 15 | 15 to 16 |
+| Minimum over all steps | 8 | 9 | 10 | 10 | 11 | 11 | 12 | 14 | 15 | 16 |
 
 In any 192-site window let $T$ be its truncated count and $B$ the number of hits at step 44. The key local inequality is $2T+B\ge30$. For each of $T=12,13,14$ there is a colouring attaining equality. Windows with few hits have to concentrate some of them at a particular step. This makes the weighting useful.
 
@@ -29,7 +29,7 @@ A [finite version](EFFECTIVE.md) gives $A(n;5)>n^2/9900$ for every integer $n\ge
 1. [The earlier proof](../FIVE.md) supplies 186. [FINITE](FINITE.md) gives the finite search through 192, including $T+B\ge12$ at 188.
 2. [WEIGHTED §§1–3](WEIGHTED.md#1-three-searches) give the 192-site inequality and count the cheap extensions through 194. The packing uses the truncated minimum at 194.
 3. [PACKING](PACKING.md) separates chains by step. A window of a given width and stride can be placed at different starts depending on the chain length. The two small checkers take the finite bounds as hypotheses. They verify the loads and evaluate the sum independently.
-4. [WEIGHTED §5](WEIGHTED.md#5-optional-fourth-search) is a further enumeration for the full count at 194 and the truncated one at 195. The [remaining distinction at 195](SHIELD.md) is a separate open computation.
+4. [WEIGHTED §5](WEIGHTED.md#5-optional-fourth-search) is a further enumeration for the full count at 194 and the truncated one at 195. The [full count at 195](SHIELD.md) was completed separately and checked by [another search](../extra/README.md).
 
 The starting points are [David Rosa's overlapping windows](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/joint.md) and [his residue packing](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/residue_packing.md). In particular the 186-site upper witness and the parity observation at small costs precede this work. See the [earlier account](../FIVE.md) for attribution. No priority claim is needed for the calculation.
 
@@ -75,7 +75,7 @@ The first command includes the cheaper 187 and 188 exclusions, the width-188 lis
 
 * Substitute $\texttt{replay.py both}$ for the first command to generate both fixed lists and compare them entry by entry with the costs. This also compares the two completion orders. The argument through 192 needs only one complete method. The choice $\texttt{prefix}$ runs the slower alternative alone. With $\texttt{--cap 4}$ a run checks just 187 and 188.
 * Add $\texttt{--extended}$ to the second command to include the fourth search. This restores all colourings of truncated cost up to fourteen on 192 sites, up to colour and reversal, before following their extensions in both directions. The three searches alone can omit cost-fourteen words.
-* Use $\texttt{--part 5}$, $\texttt{--part 6}$, $\texttt{--part 7}$ or $\texttt{--part 8}$ with the same cache to examine individual branches. The final unpartitioned command is needed to combine them. The optional $\texttt{--part 9}$ and $\texttt{--full195}$ relate to [ongoing work](SHIELD.md).
+* Use $\texttt{--part 5}$, $\texttt{--part 6}$, $\texttt{--part 7}$ or $\texttt{--part 8}$ with the same cache to examine individual branches. The final unpartitioned command is needed to combine them. The optional $\texttt{--part 9}$ and $\texttt{--full195}$ relate to [the first method at 195](SHIELD.md).
 
 These are long jobs. Budget many tens of CPU-hours per large search on a recent desktop, with substantial variation by processor and compiler. Start with a few workers. With four workers allow several GB of RAM and at least 40 GB of free storage if comparing both lists with a cache. The temporary comparison alone uses about 11.3 GB and opens 256 files. Set $\texttt{--temp}$ to an existing directory on a suitable disk if needed.
 

@@ -163,7 +163,7 @@ $$
   \qquad A(n;5)>\frac{n^2}{9900}\quad(n\ge10\,000).
 $$
 We also obtain $A(n;5)>n^2/12\,500$ for $n\ge186$. Two arithmetic checks reproduce the thresholds.
-The exact minima for $n=187,\ldots,194$ are $9,10,10,11,11,12,14,15$. At 195 the minimum lies between 15 and 16 inclusive. Both lower bounds use [finite computations](five/long/COUNTS.md). The [first version](five/long/EFFECTIVE.md) gave the threshold $10^{13}$. The [second enumeration](five/verify/COUNTS.md) checks all eight local inputs used for this bound.
+The exact minima for $n=187,\ldots,195$ are $9,10,10,11,11,12,14,15,16$. The [earlier computations](five/long/COUNTS.md) and the [additional search at 195](five/extra/README.md) give the lower bounds. The [first version](five/long/EFFECTIVE.md) gave the threshold $10^{13}$. The [second enumeration](five/verify/COUNTS.md) checks all eight local inputs used for this bound.
 
 In a window of 192 positions, let $T$ count the monochromatic five-term progressions with step up to 45. Let $B$ count those of step 44. The key [local inequality](five/long/WEIGHTED.md) is $2T+B\ge30$. We use both the position and the step in a [packing of overlapping windows](five/long/PACKING.md). The bound on $\delta_5$ is about 83% higher than our earlier displayed lower bound of 0.000055680. This comparison concerns guarantees for a fixed length.
 

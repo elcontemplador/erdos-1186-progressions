@@ -4,7 +4,7 @@
 
 Two questions are separated here. Do the stored words pass the inequalities? Did the original search miss words? The first takes seconds to check. The second requires an exhaustive search. This directory contains a new implementation of the latter, with no imported search code or precomputed input filters. It shares the parity idea and the use of charges depending on the centre of a progression with the original calculation. This is a reproduction by the submitting authors. It is not a formal proof or an external replication.
 
-The [external review](https://erdosproblemaday.com/submission/w7rsnd) checked the weight plan and the explicit threshold, leaving the finite inputs open. The target is the complete list at 188 under the two budgets of [§1](PROOF.md#1-which-class-to-fix), and the inequality $2T+B\ge30$ at 192. Here $T$ counts monochromatic five-term progressions of steps 1 through 45, and $B$ counts those of step 44. The computation also covers the other local inputs needed by the packing. The optional fourth case in the original search and the question at 195 are separate.
+The [external review](https://erdosproblemaday.com/submission/w7rsnd) checked the weight plan and the explicit threshold, leaving the finite inputs open. The target is the complete list at 188 under the two budgets of [§1](PROOF.md#1-which-class-to-fix), and the inequality $2T+B\ge30$ at 192. Here $T$ counts monochromatic five-term progressions of steps 1 through 45, and $B$ counts those of step 44. The computation also covers the other local inputs needed by the packing. The optional fourth case in the original search and [the proof at 195](../extra/README.md) are separate.
 
 Run commands from this directory. Use 64-bit Python 3.11 or newer, standard library only.
 

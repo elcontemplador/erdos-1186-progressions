@@ -9,9 +9,9 @@ Nos preguntamos cuántas progresiones aparecerán **incluso si alguien elige los
 | Casillas | 186 | 187 | 188 | 189 | 190 | 191 | 192 | 193 | 194 | 195 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Mínimo contando distancias de 1 a 45 | 8 | 9 | 10 | 10 | 11 | 11 | 12 | 13 | 14 | 15 |
-| Mínimo contando todas las distancias | 8 | 9 | 10 | 10 | 11 | 11 | 12 | 14 | 15 | 15 o 16 |
+| Mínimo contando todas las distancias | 8 | 9 | 10 | 10 | 11 | 11 | 12 | 14 | 15 | 16 |
 
-**Hasta dónde hemos llegado.** Tenemos un mínimo exacto hasta la fila de 194 casillas. En la de 195 sabemos conseguir 16 grupos contando todas las distancias. La posibilidad de conseguir 15 sigue pendiente.
+**Hasta dónde hemos llegado.** Tenemos un mínimo exacto hasta la fila de 195 casillas. En ella hacen falta [16 progresiones](../extra/RESUMEN.md) al contar todas las distancias.
 
 En 193 casillas empieza a importar qué distancias contamos. Hay coloraciones con sólo 13 progresiones de paso hasta 45. Todas las que alcanzan ese mínimo tienen cuatro progresiones más al permitir las distancias largas. Otra elección de los colores consigue 14 en total. El mejor dibujo para una cuenta puede dejar de serlo al ampliar la pregunta.
 
