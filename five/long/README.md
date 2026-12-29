@@ -22,6 +22,8 @@ $$
 $$
 A [finite version](EFFECTIVE.md) gives $A(n;5)>n^2/9900$ for every integer $n\ge10^{13}$. We use the normalization by $n^2$ throughout. This is a fixed-length lower bound. The order as the number of terms grows remains open. The [review of the five-term bound](https://erdosproblemaday.com/submission/w7rsnd) checked the packing, threshold and examples, leaving the exhaustive searches unverified. Our [second implementation](../verify/README.md) covers the finite inputs used by the packing, including 186, without the original search programs.
 
+**Update on 29 December.** With the same eight local inputs a [second calculation](../threshold/README.md) gives the finite bound from 10,000 onwards and $\delta_5>1/9820$. The commands here still reproduce the first version.
+
 ## Reading order
 
 1. [The earlier proof](../FIVE.md) supplies 186. [FINITE](FINITE.md) gives the finite search through 192, including $T+B\ge12$ at 188.
