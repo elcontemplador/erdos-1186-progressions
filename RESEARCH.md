@@ -298,3 +298,15 @@ The [concentration test](five/extra/HORIZON.md) uses forced colours to exclude f
 A single linear error term loses too much across the many scales. At the final threshold we use the exact lower envelope for the sum of rough integers together with a separate discrepancy estimate at each scale. Using the first seven primes to compute the discrepancy brings the threshold down by another factor of ten. A separate internal reader computed the last two integer sums from the lists of jumps using an independent sieve. The reviews of the earlier submissions do not cover these extensions.
 
 An extra restriction uses only the through-15 list. [All 114 low-cost extensions](five/extra/PROFILE.md) of width 198 in that branch have exactly the same profile on their seven 192-site windows. Consecutive profiles cannot overlap with a shift of one site. This gives a necessary condition on every word of width at least 199 with at most 18 hits through step 45.
+
+## 31 December 2026 · Width 198
+
+The [new calculation](five/width198/README.md) closes the gap between 18 and 19. The longer search is needed because the [previous low-cost-window test](five/extra/PROFILE.md) did not handle words in which all seven 192-site windows had cost at least 16 through step 45.
+
+The 282 full minimizers at 196 sites force a completely clean boundary for a putative 18-hit word at 198. Splitting by parity then leaves at most nine internal hits on one side. A clipped reflection price and the two completion budgets gave a finite enumeration in 16,384 parts. We checked all 524,288 normalized heads, both placements of each of the 5,530,628,400 fixed words, and found no completion. The example with 19 hits was already in [examples.py](five/extra/examples.py).
+
+The first independent count compared the four previous sites directly. A vector generator made the full run practical. The longer-word samples use a visit-limited reference and therefore use long prefixes for the most expensive examples. The replay compares sets of leaves because the vector order differs. The final review added a direct read of the 196-site terminal records, independent bitset counts through depth 25, a probe of every potential closing progression, invalid-input checks and a fresh vector replay of a complete batch. These checks do not replace the full computation.
+
+The [236-site concentration test](five/extra/HORIZON.md) now implies at least 20 hits at 236 using steps through 49. We have kept the earlier packing thresholds unchanged. The older submission w7rsnd concerns 188 and 192. The later computations do not supply the small independent certificate requested for those searches.
+
+The next step for any external check is to reproduce the 196-site classification and compare a fresh 198-site enumeration to the archived batches. A separate open task is to reduce verification cost for the earlier windows. The order as the number of terms grows remains open.

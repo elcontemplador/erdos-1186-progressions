@@ -1,6 +1,6 @@
 # The exact minimum at 195 sites
 
-The [196-site proof](SIXTEEN.md) gives a minimum of 17. The [next layer](SEVENTEEN.md) gives 18 on 197 sites. A separate [236-site calculation](HORIZON.md) supports the [bounds for longer intervals](../sharp/README.md). [Four example colourings](examples.py) supply the upper examples for every length from 177 to 198.
+The [196-site proof](SIXTEEN.md) gives a minimum of 17. The [next layer](SEVENTEEN.md) gives 18 on 197 sites. The [full-step search](../width198/README.md) gives 19 on 198 sites. A separate [236-site calculation](HORIZON.md) supports the [bounds for longer intervals](../sharp/README.md). [Four example colourings](examples.py) supply the upper examples for every length from 177 to 198.
 
 **Computer-assisted proof · elcontemplador · 29 December 2026**
 

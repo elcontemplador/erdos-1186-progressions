@@ -1,6 +1,6 @@
 # Cuántos grupos son inevitables desde 177 hasta 198 casillas
 
-Colorea una fila de casillas de rojo o azul. Cuenta cada grupo de cinco del mismo color a distancias iguales. Una progresión queda determinada por su casilla inicial y su distancia positiva. **Con 195 casillas el mínimo es 16, con 196 sube a 17 y con 197 a 18.** En 198 todavía podría ser 18 o 19.
+Colorea una fila de casillas de rojo o azul. Cuenta cada grupo de cinco del mismo color a distancias iguales. Una progresión queda determinada por su casilla inicial y su distancia positiva. **Con 195 casillas el mínimo es 16, con 196 sube a 17, con 197 a 18 y con [198 a 19](../width198/RESUMEN.md).**
 
 | Casillas | 177 | 178 | 179 | 180 | 181 | 182 | 183 | 184 | 185 | 186 | 187 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -8,15 +8,15 @@ Colorea una fila de casillas de rojo o azul. Cuenta cada grupo de cinco del mism
 
 | Casillas | 188 | 189 | 190 | 191 | 192 | 193 | 194 | 195 | 196 | 197 | 198 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Mínimo | 10 | 10 | 11 | 11 | 12 | 14 | 15 | 16 | 17 | 18 | 18 o 19 |
+| Mínimo | 10 | 10 | 11 | 11 | 12 | 14 | 15 | 16 | 17 | 18 | 19 |
 
 ## Cómo comprobar los ejemplos
 
-Bastan [cuatro filas de colores](examples.py) para dar ejemplos de todas las longitudes de la tabla. El programa usa una parte de cada fila y enumera los grupos por sus extremos. Las dos primeras filas de colores son de David Rosa, cuyos [resultados hasta 185](EARLY.md) hemos reproducido. Los casos de 186 a 194 se explican en la [nota sobre la distancia 44](../long/RESUMEN.md) y en la [segunda comprobación](../verify/RESUMEN.md). El primer comando cuenta los grupos de los 22 ejemplos. El segundo muestra los grupos del ejemplo de 197 casillas, numeradas desde 1.
+Bastan [cuatro filas de colores](examples.py) para dar ejemplos de todas las longitudes de la tabla. El programa usa una parte de cada fila y enumera los grupos por sus extremos. Las dos primeras filas de colores son de David Rosa, cuyos [resultados hasta 185](EARLY.md) hemos reproducido. Los casos de 186 a 194 se explican en la [nota sobre la distancia 44](../long/RESUMEN.md) y en la [segunda comprobación](../verify/RESUMEN.md). El primer comando cuenta los grupos de los 22 ejemplos. El segundo muestra los grupos del ejemplo de 198 casillas, numeradas desde 1.
 
 ~~~sh
 python -I -B examples.py
-python -I -B examples.py 197
+python -I -B examples.py 198
 ~~~
 
 Ver una fila con 18 grupos demuestra que se pueden conseguir 18. Para demostrar que son inevitables hay que descartar todas las filas que tengan menos. Esa segunda parte requiere las búsquedas. En 198 casillas el programa muestra una fila de 19.
@@ -27,7 +27,7 @@ Denotamos por $T$ el número de grupos con distancias hasta 45. Si una fila tien
 
 - **196 casillas.** Al pedir $T\le16$ quedan [342 filas](SIXTEEN.md). Al contar todas las distancias cada una tiene 20 grupos. Se descarta así un total de 16 o menos. Hay ejemplos con 17.
 - **197 casillas.** Al pedir $T\le17$ en 196 casillas quedan [42.290 filas](SEVENTEEN.md). Se añaden los dos posibles colores al final de cada una. Solo 228 extensiones conservan $T\le17$. Cada una tiene 21 grupos al contar todas las distancias. Hay otras coloraciones que alcanzan 18.
-- **198 casillas.** Ninguna de las 228 se puede alargar conservando $T\le17$. Las 282 filas que alcanzan 17 en total en 196 casillas tampoco pueden formar parte de un ejemplo de 18 en 198. Se han probado las 3.384 maneras de añadirles dos colores por uno u otro extremo. Por tanto, en un ejemplo de 18 los 18 grupos tendrían que evitar las dos primeras y las dos últimas casillas.
+- **198 casillas.** Ninguna de las 228 se puede alargar conservando $T\le17$. Las 282 filas que alcanzan 17 en total en 196 casillas tampoco pueden formar parte de un ejemplo de 18 en 198. Se han probado las 3.384 maneras de añadirles dos colores por uno u otro extremo. Por tanto, en un ejemplo de 18 los 18 grupos tendrían que evitar las dos primeras y las dos últimas casillas. La [búsqueda por paridades](../width198/RESUMEN.md) descarta todos esos candidatos.
 
 Hay otra restricción para 198. Desliza una ventana de 192 casillas desde la izquierda hasta la derecha. Hay siete posiciones posibles. Si alguna ventana tiene 15 grupos o menos al contar distancias hasta 45, y la fila completa tiene como máximo 18 en esa misma cuenta, quedan [114 filas](rows198.txt). Las siete cuentas son siempre **14, 13, 13, 12, 13, 13 y 14**. Al incluir las distancias largas, las 114 filas tienen 22 grupos. Por tanto, cualquier ejemplo con 18 en total necesita al menos 16 en cada ventana. La [comprobación](PROFILE.md) se puede repetir desde las filas publicadas.
 
